@@ -126,21 +126,22 @@
             position: relative;
             background: linear-gradient(
                 145deg,
-                rgba(255, 255, 255, 0.15) 0%,
-                rgba(255, 255, 255, 0.05) 35%,
+                rgba(255, 255, 255, 0.14) 0%,
+                rgba(255, 255, 255, 0.045) 35%,
                 rgba(255, 255, 255, 0.015) 100%
             );
-            backdrop-filter: blur(36px) saturate(210%) brightness(1.08);
-            -webkit-backdrop-filter: blur(36px) saturate(210%) brightness(1.08);
+            backdrop-filter: blur(18px) saturate(180%) brightness(1.06);
+            -webkit-backdrop-filter: blur(18px) saturate(180%) brightness(1.06);
             border: 1px solid rgba(255, 255, 255, 0.22);
             border-top-color: rgba(255, 255, 255, 0.48);
             border-left-color: rgba(255, 255, 255, 0.34);
             box-shadow:
-                0 20px 50px rgba(0, 0, 0, 0.55),
-                inset 0 1.5px 1px rgba(255, 255, 255, 0.4),
-                inset 0 -1px 2px rgba(0, 0, 0, 0.28),
+                0 20px 50px rgba(0, 0, 0, 0.5),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.38),
+                inset 0 -1px 2px rgba(0, 0, 0, 0.24),
                 inset 1px 0 0 rgba(255, 255, 255, 0.14);
             overflow: hidden;
+            transform: translateZ(0);
         }
         .liquid-glass::before {
             content: "";
@@ -152,108 +153,141 @@
         .liquid-nav {
             background: linear-gradient(
                 180deg,
-                rgba(255, 255, 255, 0.12) 0%,
-                rgba(12, 12, 16, 0.52) 100%
+                rgba(255, 255, 255, 0.14) 0%,
+                rgba(12, 12, 16, 0.62) 100%
             );
-            backdrop-filter: blur(34px) saturate(220%) brightness(1.06);
-            -webkit-backdrop-filter: blur(34px) saturate(220%) brightness(1.06);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+            backdrop-filter: blur(20px) saturate(190%) brightness(1.05);
+            -webkit-backdrop-filter: blur(20px) saturate(190%) brightness(1.05);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-top-color: rgba(255, 255, 255, 0.42);
             box-shadow:
-                0 10px 36px rgba(0, 0, 0, 0.45),
-                inset 0 1px 0 rgba(255, 255, 255, 0.26),
+                0 16px 40px rgba(0, 0, 0, 0.48),
+                inset 0 1px 0 rgba(255, 255, 255, 0.28),
                 inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+            transform: translateZ(0);
         }
         .liquid-input {
             background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            backdrop-filter: blur(12px) saturate(160%);
+            -webkit-backdrop-filter: blur(12px) saturate(160%);
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-top-color: rgba(255, 255, 255, 0.35);
             box-shadow:
                 inset 0 2px 6px rgba(0, 0, 0, 0.28),
                 inset 0 1px 0 rgba(255, 255, 255, 0.12);
         }
-        /* Drifting Ambient Color Blobs */
+        /* Drifting Ambient Color Blobs (GPU Layer) */
         @keyframes driftBlob1 {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            33% { transform: translate(80px, -60px) scale(1.15); }
-            66% { transform: translate(-50px, 50px) scale(0.92); }
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            33% { transform: translate3d(70px, -50px, 0) scale(1.12); }
+            66% { transform: translate3d(-45px, 45px, 0) scale(0.94); }
         }
         @keyframes driftBlob2 {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            33% { transform: translate(-90px, 70px) scale(1.1); }
-            66% { transform: translate(60px, -40px) scale(0.95); }
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            33% { transform: translate3d(-80px, 60px, 0) scale(1.08); }
+            66% { transform: translate3d(55px, -35px, 0) scale(0.96); }
         }
         @keyframes driftBlob3 {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(70px, 80px) scale(1.18); }
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(60px, 70px, 0) scale(1.14); }
         }
-        .blob-1 { animation: driftBlob1 22s ease-in-out infinite; will-change: transform; }
-        .blob-2 { animation: driftBlob2 26s ease-in-out infinite; will-change: transform; }
-        .blob-3 { animation: driftBlob3 30s ease-in-out infinite; will-change: transform; }
-
-        /* Centered Mobile Hamburger Liquid Menu */
+        .blob-1 { animation: driftBlob1 24s ease-in-out infinite; will-change: transform; backface-visibility: hidden; }
+        .blob-2 { animation: driftBlob2 28s ease-in-out infinite; will-change: transform; backface-visibility: hidden; }
+        .blob-3 { animation: driftBlob3 32s ease-in-out infinite; will-change: transform; backface-visibility: hidden; }
         #mobile-menu-btn {
             transition: transform 0.42s var(--ease-smooth), background-color 0.32s var(--ease-smooth);
         }
         #mobile-menu-btn:active {
             transform: scale(0.88);
         }
-        #mobile-menu {
-            position: fixed !important;
-            top: 50%;
-            left: 50%;
-            width: min(86vw, 310px);
-            transform: translate3d(
-                calc(-50% + var(--menu-origin-dx, 0px)),
-                calc(-50% + var(--menu-origin-dy, -180px)),
-                0
-            ) scale(0.14);
+        /* Top bar itself morphs and expands into the mobile menu */
+        #navbar {
             border-radius: 2rem;
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
             transition:
-                transform 0.56s var(--ease-spring),
-                opacity 0.34s var(--ease-smooth),
-                visibility 0.34s var(--ease-smooth);
+                top 0.48s var(--ease-smooth),
+                width 0.48s var(--ease-smooth),
+                transform 0.48s var(--ease-smooth),
+                box-shadow 0.42s var(--ease-smooth);
+            will-change: transform;
+            backface-visibility: hidden;
+            overflow: hidden;
+        }
+        #navbar.menu-expanded {
+            top: 50%;
+            transform: translate3d(-50%, -50%, 0);
+            width: min(88vw, 330px);
+            box-shadow:
+                0 32px 72px rgba(0, 0, 0, 0.72),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+                inset 0 -1px 2px rgba(0, 0, 0, 0.3);
+        }
+        /* Hamburger / Close icon swap */
+        #navbar #icon-close { display: none; }
+        #navbar.menu-expanded #icon-menu { display: none; }
+        #navbar.menu-expanded #icon-close { display: block; }
+
+        /* Expandable menu panel inside the navbar */
+        #mobile-menu-panel {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transition:
+                grid-template-rows 0.46s var(--ease-smooth),
+                opacity 0.34s var(--ease-smooth);
+        }
+        #navbar.menu-expanded #mobile-menu-panel {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+        #mobile-menu-panel > div {
+            overflow: hidden;
+        }
+        /* Community Page Expand / Contract Animation (Pure GPU) */
+        #community {
+            transform-origin: center center;
+            opacity: 0;
+            transform: translate3d(0, 24px, 0) scale(0.9);
+            transition:
+                opacity 0.4s var(--ease-smooth),
+                transform 0.48s var(--ease-smooth);
             will-change: transform, opacity;
             backface-visibility: hidden;
         }
-        #mobile-menu.is-open {
-            transform: translate3d(-50%, -50%, 0) scale(1);
+        #community.is-open {
             opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
+            transform: translate3d(0, 0, 0) scale(1);
         }
-        /* Staggered silky entrance for menu links */
-        #mobile-menu .mobile-link {
+        #community .community-card {
+            transform: translate3d(0, 10px, 0) scale(0.95);
             opacity: 0;
-            transform: translate3d(0, 10px, 0);
             transition:
-                opacity 0.42s var(--ease-smooth),
-                transform 0.48s var(--ease-smooth),
+                transform 0.45s var(--ease-smooth) 0.05s,
+                opacity 0.38s var(--ease-smooth) 0.05s;
+            will-change: transform, opacity;
+        }
+        #community.is-open .community-card {
+            transform: translate3d(0, 0, 0) scale(1);
+            opacity: 1;
+        }
+        /* Staggered silky entrance for menu links inside navbar */
+        #navbar .mobile-link {
+            opacity: 0;
+            transform: translate3d(0, 12px, 0);
+            transition:
+                opacity 0.45s var(--ease-smooth),
+                transform 0.52s var(--ease-smooth),
                 background-color 0.28s var(--ease-smooth),
                 color 0.28s var(--ease-smooth);
         }
-        #mobile-menu.is-open .mobile-link {
+        #navbar.menu-expanded .mobile-link {
             opacity: 1;
             transform: translate3d(0, 0, 0);
         }
-        #mobile-menu.is-open .mobile-link:nth-child(1) { transition-delay: 0.08s; }
-        #mobile-menu.is-open .mobile-link:nth-child(2) { transition-delay: 0.13s; }
-        #mobile-menu.is-open .mobile-link:nth-child(3) { transition-delay: 0.18s; }
-        #mobile-menu.is-open .mobile-link:nth-child(4) { transition-delay: 0.23s; }
-        #mobile-menu.is-open .mobile-link:nth-child(5) { transition-delay: 0.28s; }
-        #mobile-menu-close {
-            transition: transform 0.4s var(--ease-smooth), background-color 0.25s ease, color 0.25s ease;
-        }
-        #mobile-menu-close:hover {
-            transform: rotate(90deg) scale(1.06);
-        }
-        #mobile-menu-close:active {
-            transform: rotate(90deg) scale(0.9);
-        }
+        #navbar.menu-expanded .mobile-link:nth-child(1) { transition-delay: 0.1s; }
+        #navbar.menu-expanded .mobile-link:nth-child(2) { transition-delay: 0.14s; }
+        #navbar.menu-expanded .mobile-link:nth-child(3) { transition-delay: 0.18s; }
+        #navbar.menu-expanded .mobile-link:nth-child(4) { transition-delay: 0.22s; }
+        #navbar.menu-expanded .mobile-link:nth-child(5) { transition-delay: 0.26s; }
         #mobile-menu-backdrop {
             opacity: 0;
             visibility: hidden;
@@ -281,15 +315,15 @@
                 calc(-50% + var(--device-origin-dx, 0px)),
                 calc(-50% + var(--device-origin-dy, 0px)),
                 0
-            ) scale(0.14);
+            ) scale(0.08);
             border-radius: 2rem;
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
             transition:
                 transform 0.56s var(--ease-spring),
-                opacity 0.34s var(--ease-smooth),
-                visibility 0.34s var(--ease-smooth);
+                opacity 0.36s var(--ease-smooth),
+                visibility 0.56s;
             will-change: transform, opacity;
             backface-visibility: hidden;
         }
@@ -311,6 +345,31 @@
             opacity: 1;
             transform: translate3d(0, 0, 0);
         }
+        #device-modal.is-open {
+            transform: translate3d(-50%, -50%, 0) scale(1);
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transition:
+                transform 0.56s var(--ease-spring),
+                opacity 0.34s var(--ease-smooth),
+                visibility 0s;
+        }
+        /* Staggered silky entrance for device spec rows */
+        #device-modal .spec-row {
+            opacity: 0;
+            transform: translate3d(0, 10px, 0);
+            transition:
+                opacity 0.16s var(--ease-smooth),
+                transform 0.22s var(--ease-smooth);
+        }
+        #device-modal.is-open .spec-row {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+            transition:
+                opacity 0.4s var(--ease-smooth),
+                transform 0.46s var(--ease-smooth);
+        }
         #device-modal.is-open .spec-row:nth-child(1) { transition-delay: 0.08s; }
         #device-modal.is-open .spec-row:nth-child(2) { transition-delay: 0.14s; }
         #device-modal.is-open .spec-row:nth-child(3) { transition-delay: 0.2s; }
@@ -326,36 +385,6 @@
             pointer-events: auto;
         }
 
-        /* Community Page Expand / Contract Animation */
-        #community {
-            transform-origin: center center;
-            opacity: 0;
-            transform: translate3d(0, 32px, 0) scale(0.78);
-            filter: blur(8px);
-            transition:
-                opacity 0.48s var(--ease-smooth),
-                transform 0.58s var(--ease-spring),
-                filter 0.48s var(--ease-smooth);
-            will-change: transform, opacity, filter;
-            backface-visibility: hidden;
-        }
-        #community.is-open {
-            opacity: 1;
-            transform: translate3d(0, 0, 0) scale(1);
-            filter: blur(0);
-        }
-        #community .community-card {
-            transform: scale(0.92);
-            opacity: 0;
-            transition:
-                transform 0.55s var(--ease-spring) 0.08s,
-                opacity 0.45s var(--ease-smooth) 0.08s;
-        }
-        #community.is-open .community-card {
-            transform: scale(1);
-            opacity: 1;
-        }
-
         /* Accessibility: respect reduced motion preferences */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
@@ -369,16 +398,17 @@
 <body class="bg-t8dark text-gray-100 font-sans antialiased selection:bg-t8gold selection:text-black overflow-x-hidden">
 
     <!-- ==================== DRIFTING BACKGROUND BLOBS ==================== -->
-    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
-        <div class="blob-1 absolute -top-24 -left-24 w-96 h-96 sm:w-[34rem] sm:h-[34rem] rounded-full bg-t8gold/25 blur-[130px]"></div>
-        <div class="blob-2 absolute top-1/3 -right-24 w-80 h-80 sm:w-[32rem] sm:h-[32rem] rounded-full bg-t8amber/25 blur-[140px]"></div>
-        <div class="blob-3 absolute -bottom-24 left-1/3 w-96 h-96 sm:w-[36rem] sm:h-[36rem] rounded-full bg-yellow-500/18 blur-[150px]"></div>
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none" style="contain: strict;" aria-hidden="true">
+        <div class="blob-1 absolute -top-24 -left-24 w-96 h-96 sm:w-[34rem] sm:h-[34rem] rounded-full bg-t8gold/25 blur-[95px]"></div>
+        <div class="blob-2 absolute top-1/3 -right-24 w-80 h-80 sm:w-[32rem] sm:h-[32rem] rounded-full bg-t8amber/25 blur-[100px]"></div>
+        <div class="blob-3 absolute -bottom-24 left-1/3 w-96 h-96 sm:w-[36rem] sm:h-[36rem] rounded-full bg-yellow-500/18 blur-[105px]"></div>
     </div>
 
     <!-- ==================== NAVIGATION BAR ==================== -->
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 liquid-nav">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
+    <div id="mobile-menu-backdrop" class="fixed inset-0 z-40 bg-black/60 backdrop-blur-md"></div>
+    <header id="navbar" class="fixed top-4 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] sm:w-[calc(100%-2.5rem)] max-w-6xl z-50 liquid-nav">
+        <div class="px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-[4.25rem]">
                 <!-- Brand / Logo -->
                 <a href="#home" class="flex items-center gap-3 group">
                     <svg viewBox="0 0 100 100" class="h-11 w-11 transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_0_12px_rgba(245,184,0,0.4)]" xmlns="http://www.w3.org/2000/svg" aria-label="Team T8Lx Lion Logo">
@@ -412,65 +442,45 @@
                     </a>
                 </nav>
 
-                <!-- Mobile Controls: Menu Button -->
+                <!-- Mobile Controls: Menu / Close Button -->
                 <div class="flex md:hidden items-center gap-2">
-                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="p-2 rounded-lg text-gray-300 hover:text-t8gold hover:bg-white/5 transition-colors">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="p-2 rounded-full text-gray-300 hover:text-t8gold hover:bg-white/10 transition-colors">
+                        <svg id="icon-menu" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <svg id="icon-close" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                         </svg>
                     </button>
                 </div>
             </div>
+
+            <!-- Expandable Mobile Menu inside the Top Bar itself -->
+            <div id="mobile-menu-panel" class="md:hidden">
+                <div>
+                    <nav class="pt-3 pb-5 border-t border-white/10 flex flex-col gap-1.5">
+                        <a href="#home" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold hover:bg-white/10">
+                            <svg class="w-4 h-4 text-t8gold/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                            Home
+                        </a>
+                        <a href="#roster" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold hover:bg-white/10">
+                            <svg class="w-4 h-4 text-t8gold/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            Roster
+                        </a>
+                        <a href="#community" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold hover:bg-white/10">
+                            <svg class="w-4 h-4 text-t8gold/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
+                            Community
+                        </a>
+                        <a href="#about" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold hover:bg-white/10">
+                            <svg class="w-4 h-4 text-t8gold/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            About
+                        </a>
+                        <a href="#tryouts" class="mobile-link mt-2 py-3 rounded-full bg-gradient-to-r from-t8gold to-t8amber text-black font-bold uppercase tracking-wider text-xs text-center hover:brightness-110 bouncy-btn shadow-lg shadow-t8gold/20">Apply for Team T8Lx</a>
+                    </nav>
+                </div>
+            </div>
         </div>
     </header>
-
-    <!-- ==================== CENTERED MOBILE LIQUID MENU ==================== -->
-    <div id="mobile-menu-backdrop" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md"></div>
-    <div id="mobile-menu" role="dialog" aria-modal="true" class="z-[60] liquid-glass p-6 shadow-2xl">
-        <div class="flex items-center justify-between pb-4 border-b border-white/10">
-            <div class="flex items-center gap-2.5">
-                <svg viewBox="0 0 100 100" class="h-7 w-7 drop-shadow-[0_0_8px_rgba(245,184,0,0.4)]" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="t8GoldMenu" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#FFF7B2"/>
-                            <stop offset="45%" stop-color="#F5B800"/>
-                            <stop offset="100%" stop-color="#B85D00"/>
-                        </linearGradient>
-                    </defs>
-                    <path fill="url(#t8GoldMenu)" d="M20 68 L14 48 L28 52 L22 30 L38 38 L42 18 L54 32 L68 20 L66 36 L82 32 L78 46 L88 54 L76 62 L64 60 L58 72 L46 66 L36 78 L28 66 Z"/>
-                    <path fill="#08080A" d="M58 44 L69 42 L65 49 Z"/>
-                    <path fill="#08080A" d="M68 54 L82 54 L74 59 Z"/>
-                </svg>
-                <span class="font-gaming text-2xl font-bold uppercase tracking-wider text-white">
-                    Team <span class="text-t8gold">T8Lx</span>
-                </span>
-            </div>
-            <button id="mobile-menu-close" type="button" aria-label="Close menu" class="p-2 rounded-full bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                </svg>
-            </button>
-        </div>
-        <nav class="mt-4 flex flex-col gap-1.5">
-            <a href="#home" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold hover:bg-white/10">
-                <svg class="w-4 h-4 text-t8gold/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                Home
-            </a>
-            <a href="#roster" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold hover:bg-white/10">
-                <svg class="w-4 h-4 text-t8gold/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                Roster
-            </a>
-            <a href="#community" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold hover:bg-white/10">
-                <svg class="w-4 h-4 text-t8gold/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
-                Community
-            </a>
-            <a href="#about" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold hover:bg-white/10">
-                <svg class="w-4 h-4 text-t8gold/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                About
-            </a>
-            <a href="#tryouts" class="mobile-link mt-2 py-3 rounded-full bg-gradient-to-r from-t8gold to-t8amber text-black font-bold uppercase tracking-wider text-xs text-center hover:brightness-110 bouncy-btn shadow-lg shadow-t8gold/20">Apply for Team T8Lx</a>
-        </nav>
-    </div>
 
     <div id="home-view">
     <!-- ==================== HERO SECTION ==================== -->
@@ -917,15 +927,30 @@
         </div>
         <div class="my-auto space-y-2.5">
             <div class="spec-row p-3 rounded-2xl liquid-input flex items-center justify-between gap-3 text-xs">
-                <span class="text-gray-400">Device</span>
+                <span class="flex items-center gap-2 text-gray-400">
+                    <svg class="w-4 h-4 text-t8gold/85 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                    </svg>
+                    Device
+                </span>
                 <strong id="device-modal-device" class="text-white text-right"></strong>
             </div>
             <div class="spec-row p-3 rounded-2xl liquid-input flex items-center justify-between gap-3 text-xs">
-                <span class="text-gray-400">Processor / GPU</span>
+                <span class="flex items-center gap-2 text-gray-400">
+                    <svg class="w-4 h-4 text-t8gold/85 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                    </svg>
+                    Processor / GPU
+                </span>
                 <strong id="device-modal-processor" class="text-t8gold text-right"></strong>
             </div>
             <div class="spec-row p-3 rounded-2xl liquid-input flex items-center justify-between gap-3 text-xs">
-                <span class="text-gray-400">FPS</span>
+                <span class="flex items-center gap-2 text-gray-400">
+                    <svg class="w-4 h-4 text-t8gold/85 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                    FPS
+                </span>
                 <strong id="device-modal-fps" class="text-white text-right"></strong>
             </div>
         </div>
@@ -935,56 +960,42 @@
     </div>
 
     <script>
-        // Centered Mobile Hamburger Liquid Menu
+        // Morphing Top Bar Mobile Menu
+        const navbar = document.getElementById('navbar');
         const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
         const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
-        const mobileMenuClose = document.getElementById('mobile-menu-close');
-
-        function updateMenuOrigin() {
-            if (!mobileBtn || !mobileMenu) return;
-            const rect = mobileBtn.getBoundingClientRect();
-            const dx = (rect.left + rect.width / 2) - window.innerWidth / 2;
-            const dy = (rect.top + rect.height / 2) - window.innerHeight / 2;
-            mobileMenu.style.setProperty('--menu-origin-dx', `${dx}px`);
-            mobileMenu.style.setProperty('--menu-origin-dy', `${dy}px`);
-        }
 
         function closeMobileMenu() {
-            if (!mobileMenu || !mobileMenuBackdrop) return;
-            mobileMenu.classList.remove('is-open');
+            if (!navbar || !mobileMenuBackdrop) return;
+            navbar.classList.remove('menu-expanded');
             mobileMenuBackdrop.classList.remove('is-open');
+            if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
             document.body.classList.remove('overflow-hidden');
         }
 
-        if (mobileBtn && mobileMenu && mobileMenuBackdrop) {
-            mobileBtn.addEventListener('click', () => {
-                // Disable transition while snapping the starting origin to the hamburger button
-                mobileMenu.style.transition = 'none';
-                updateMenuOrigin();
-                mobileMenu.classList.remove('is-open');
-                void mobileMenu.offsetWidth;
+        function toggleMobileMenu() {
+            if (!navbar || !mobileMenuBackdrop) return;
+            const isOpen = navbar.classList.contains('menu-expanded');
+            if (isOpen) {
+                closeMobileMenu();
+            } else {
+                navbar.classList.add('menu-expanded');
+                mobileMenuBackdrop.classList.add('is-open');
+                if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'true');
+                document.body.classList.add('overflow-hidden');
+            }
+        }
 
-                requestAnimationFrame(() => {
-                    requestAnimationFrame(() => {
-                        mobileMenu.style.transition = '';
-                        mobileMenu.classList.add('is-open');
-                        mobileMenuBackdrop.classList.add('is-open');
-                        document.body.classList.add('overflow-hidden');
-                    });
-                });
-            });
-
-            if (mobileMenuClose) mobileMenuClose.addEventListener('click', closeMobileMenu);
+        if (mobileBtn && navbar && mobileMenuBackdrop) {
+            mobileBtn.addEventListener('click', toggleMobileMenu);
             mobileMenuBackdrop.addEventListener('click', closeMobileMenu);
 
-            document.querySelectorAll('.mobile-link').forEach(link => {
+            navbar.querySelectorAll('.mobile-link').forEach(link => {
                 link.addEventListener('click', closeMobileMenu);
             });
 
             window.addEventListener('resize', () => {
                 if (window.innerWidth >= 768) closeMobileMenu();
-                else updateMenuOrigin();
             });
         }
 
