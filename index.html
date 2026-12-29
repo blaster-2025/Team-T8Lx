@@ -801,7 +801,8 @@
                 <h2 class="font-gaming text-4xl sm:text-5xl font-bold uppercase mt-2">Apply for Team T8Lx</h2>
                 <p class="text-gray-400 mt-2 text-sm">Think you have what it takes to wear the crest? Drop your details below.</p>
             </div>
-            <form id="tryout-form" action="https://formsubmit.co/bp202763@gmail.com" method="POST" class="liquid-glass rounded-3xl p-6 sm:p-8 space-y-5">
+            <iframe name="formsubmit-target" id="formsubmit-target" class="hidden" title="Form Submit Target"></iframe>
+            <form id="tryout-form" action="https://formsubmit.co/bp202763@gmail.com" method="POST" target="formsubmit-target" class="liquid-glass rounded-3xl p-6 sm:p-8 space-y-5">
                 <!-- FormSubmit Configuration -->
                 <input type="hidden" name="_subject" value="New Team T8Lx Tryout Application!">
                 <input type="hidden" name="_captcha" value="false">
@@ -1043,45 +1044,22 @@
             });
         }
 
-        // Tryout Form & Custom Modal (No alert())
+        // Tryout Form & Custom Modal (Hidden iframe POST avoids CORS network errors)
         const form = document.getElementById('tryout-form');
         const modal = document.getElementById('confirm-modal');
         const modalText = document.getElementById('modal-text');
         const closeModal = document.getElementById('close-modal');
 
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
+        form.addEventListener('submit', () => {
             const ign = document.getElementById('ign').value.trim();
-            const role = document.getElementById('role').value;
-            const uid = document.getElementById('uid').value.trim();
 
-            const formData = new FormData();
-            formData.append('_subject', `New Team T8Lx Tryout: ${ign}`);
-            formData.append('_captcha', 'false');
-            formData.append('_template', 'table');
-            formData.append('In-Game Name', ign);
-            formData.append('Preferred Role', role);
-            formData.append('Game UID', uid);
-
-            modalText.textContent = `Thanks, ${ign}! Your tryout application is being sent to Team T8Lx.`;
+            modalText.textContent = `Thanks, ${ign}! Your tryout application has been submitted to Team T8Lx.`;
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            form.reset();
 
-            fetch('https://formsubmit.co/ajax/bp202763@gmail.com', {
-                method: 'POST',
-                headers: { 'Accept': 'application/json' },
-                body: formData,
-                keepalive: true
-            }).then((response) => {
-                if (response.ok) {
-                    modalText.textContent = `Thanks, ${ign}! Your tryout application has been sent to Team T8Lx.`;
-                } else {
-                    modalText.textContent = `Sorry, ${ign}. There was a problem sending your application. Please try again later.`;
-                }
-            }).catch(() => {
-                modalText.textContent = `Network error. Please check your connection and try again.`;
-            });
+            setTimeout(() => {
+                form.reset();
+            }, 150);
         });
 
         closeModal.addEventListener('click', () => {
