@@ -215,6 +215,7 @@
                         Join Us
                     </a>
                 </nav>
+
                 <!-- Mobile Controls: Sign In + Menu Button -->
                 <div class="flex md:hidden items-center gap-2">
                     <button id="open-auth-mobile-bar" type="button" class="px-4 py-1.5 rounded-full liquid-glass text-white text-xs font-semibold hover:text-t8gold bouncy-btn">
@@ -231,12 +232,12 @@
 
         <!-- Mobile Dropdown Menu -->
         <div id="mobile-menu" class="hidden md:hidden liquid-glass border-x-0 border-b-0 rounded-b-3xl px-4 pt-3 pb-5 space-y-2">
-            <a href="#home" class="mobile-link nav-home-link block px-4 py-2.5 rounded-2xl text-gray-200 hover:bg-white/10 hover:text-t8gold font-medium">Home</a>
-            <a href="#roster" class="mobile-link nav-home-link block px-4 py-2.5 rounded-2xl text-gray-200 hover:bg-white/10 hover:text-t8gold font-medium">Roster</a>
-            <a href="#community" class="mobile-link nav-community-link block px-4 py-2.5 rounded-2xl text-gray-200 hover:bg-white/10 hover:text-t8gold font-medium">Community</a>
-            <a href="#about" class="mobile-link nav-home-link block px-4 py-2.5 rounded-2xl text-gray-200 hover:bg-white/10 hover:text-t8gold font-medium">About</a>
+            <a href="#home" class="mobile-link block px-4 py-2.5 rounded-2xl text-gray-200 hover:bg-white/10 hover:text-t8gold font-medium">Home</a>
+            <a href="#roster" class="mobile-link block px-4 py-2.5 rounded-2xl text-gray-200 hover:bg-white/10 hover:text-t8gold font-medium">Roster</a>
+            <a href="#community" class="mobile-link block px-4 py-2.5 rounded-2xl text-gray-200 hover:bg-white/10 hover:text-t8gold font-medium">Community</a>
+            <a href="#about" class="mobile-link block px-4 py-2.5 rounded-2xl text-gray-200 hover:bg-white/10 hover:text-t8gold font-medium">About</a>
             <button id="open-auth-mobile" type="button" class="mobile-link w-full text-left px-4 py-2.5 rounded-2xl text-t8gold bg-t8gold/10 hover:bg-t8gold/20 font-semibold">Create Account / Sign In</button>
-            <a href="#tryouts" class="mobile-link nav-home-link block px-4 py-2.5 rounded-full bg-gradient-to-r from-t8gold to-t8amber text-black font-bold text-center mt-2 bouncy-btn">Join Us</a>
+            <a href="#tryouts" class="mobile-link block px-4 py-2.5 rounded-full bg-gradient-to-r from-t8gold to-t8amber text-black font-bold text-center mt-2 bouncy-btn">Join Us</a>
         </div>
     </header>
 
@@ -551,7 +552,7 @@
             <div class="text-center mb-12">
                 <span class="text-t8gold font-semibold uppercase tracking-widest text-sm">Fan Zone</span>
                 <h2 class="font-gaming text-4xl sm:text-5xl font-bold uppercase mt-2">Community</h2>
-                <p class="text-gray-400 mt-3 text-sm sm:text-base">Drop your thoughts, cheer for the squad, and connect with the T8Lx Pride.</p>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base">Drop your thoughts, share images/GIFs, and connect with the T8Lx Pride.</p>
             </div>
 
             <!-- Comment Form -->
@@ -562,9 +563,30 @@
                         Sign in with Google or Email to use your name
                     </button>
                 </div>
-                <textarea id="comment-input" rows="3" required placeholder="Write a comment for Team T8Lx..."
+
+                <textarea id="comment-input" rows="3" placeholder="Write a comment for Team T8Lx..."
                           class="w-full px-5 py-3.5 rounded-2xl liquid-input text-white placeholder-gray-500 focus:outline-none focus:border-t8gold transition-colors resize-none"></textarea>
-                <div class="flex justify-end">
+
+                <!-- Live Media Preview -->
+                <div id="comment-media-preview-wrap" class="hidden relative inline-block max-w-full">
+                    <img id="comment-media-preview" src="" alt="Preview" class="max-h-60 rounded-2xl border border-white/20 object-contain bg-black/30">
+                    <button id="clear-comment-media" type="button" aria-label="Remove attachment"
+                            class="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/80 text-white hover:bg-t8gold hover:text-black flex items-center justify-center text-sm font-bold transition-colors">
+                        &times;
+                    </button>
+                </div>
+
+                <p id="comment-media-error" class="hidden text-xs text-red-300 bg-red-500/15 border border-red-400/30 rounded-2xl px-4 py-2"></p>
+
+                <div class="flex items-center justify-between gap-3">
+                    <!-- Compact Circular Upload Image / GIF Icon Button -->
+                    <label for="comment-media-file" title="Upload Image / GIF" aria-label="Upload Image or GIF"
+                           class="w-11 h-11 rounded-full liquid-glass text-t8gold hover:bg-t8gold/20 flex items-center justify-center cursor-pointer bouncy-btn shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        <input id="comment-media-file" type="file" accept="image/*,.gif" class="hidden">
+                    </label>
                     <button type="submit" class="px-7 py-3 rounded-full bg-gradient-to-r from-t8gold to-t8amber text-black font-bold uppercase tracking-wider hover:brightness-110 bouncy-btn shadow-lg shadow-t8gold/20">
                         Post Comment
                     </button>
@@ -615,6 +637,9 @@
                 <p class="text-gray-400 text-sm mt-1">Join the Team T8Lx community</p>
             </div>
 
+            <!-- Inline Error / Status Message -->
+            <p id="auth-error-msg" class="hidden text-center text-xs sm:text-sm text-red-300 bg-red-500/15 border border-red-400/30 rounded-2xl px-4 py-2.5"></p>
+
             <!-- Google Sign-In Button -->
             <button id="google-signin-btn" type="button" class="w-full py-3 rounded-full bg-white text-black font-semibold flex items-center justify-center gap-3 hover:bg-gray-100 bouncy-btn shadow-lg">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
@@ -628,6 +653,10 @@
 
             <div class="flex items-center gap-3 text-xs text-gray-500 uppercase tracking-wider">
                 <span class="flex-1 h-px bg-white/15"></span>
+                <span>OR</span>
+                <span class="flex-1 h-px bg-white/15"></span>
+            </div>
+
             <!-- Email Sign-Up / Sign-In Form -->
             <form id="email-auth-form" class="space-y-3.5">
                 <input id="auth-name" type="text" required placeholder="Display Name / IGN"
@@ -672,7 +701,6 @@
             const isHidden = mobileMenu.classList.contains('hidden');
             if (isHidden) {
                 mobileMenu.classList.remove('hidden');
-                // Restart liquid drop animation
                 mobileMenu.classList.remove('drop-open');
                 void mobileMenu.offsetWidth;
                 mobileMenu.classList.add('drop-open');
@@ -682,7 +710,9 @@
             }
         }
 
-        mobileBtn.addEventListener('click', toggleMobileMenu);
+        if (mobileBtn) {
+            mobileBtn.addEventListener('click', toggleMobileMenu);
+        }
 
         // Close mobile menu when clicking a link
         document.querySelectorAll('.mobile-link').forEach(link => {
@@ -694,7 +724,6 @@
 
         // Tryout Form & Custom Modal (No alert())
         const form = document.getElementById('tryout-form');
-        const submitBtn = document.getElementById('submit-btn');
         const modal = document.getElementById('confirm-modal');
         const modalText = document.getElementById('modal-text');
         const closeModal = document.getElementById('close-modal');
@@ -705,7 +734,6 @@
             const role = document.getElementById('role').value;
             const uid = document.getElementById('uid').value.trim();
 
-            // Build FormData for fast, no-preflight delivery to bp202763@gmail.com
             const formData = new FormData();
             formData.append('_subject', `New Team T8Lx Tryout: ${ign}`);
             formData.append('_captcha', 'false');
@@ -714,13 +742,11 @@
             formData.append('Preferred Role', role);
             formData.append('Game UID / Discord', uid);
 
-            // Show instant confirmation so the user never waits on slow server responses
             modalText.textContent = `Thanks, ${ign}! Your tryout application is being sent to Team T8Lx.`;
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             form.reset();
 
-            // Send in the background to bp202763@gmail.com
             fetch('https://formsubmit.co/ajax/bp202763@gmail.com', {
                 method: 'POST',
                 headers: { 'Accept': 'application/json' },
@@ -737,7 +763,6 @@
             });
         });
 
-        // Close Confirmation Modal
         closeModal.addEventListener('click', () => {
             modal.classList.add('hidden');
             modal.classList.remove('flex');
@@ -750,24 +775,17 @@
             }
         });
 
-        // Account Creation & Community Comments (In-Memory State)
-        let currentUser = null;
+        // Navigation between Home & Community Page
         const homeView = document.getElementById('home-view');
         const communityView = document.getElementById('community');
         const backToHomeBtn = document.getElementById('back-to-home-btn');
         const authModal = document.getElementById('auth-modal');
+        const authErrorMsg = document.getElementById('auth-error-msg');
         const closeAuthModal = document.getElementById('close-auth-modal');
         const openAuthDesktop = document.getElementById('open-auth-desktop');
         const openAuthMobile = document.getElementById('open-auth-mobile');
         const openAuthMobileBar = document.getElementById('open-auth-mobile-bar');
         const commentAuthTrigger = document.getElementById('comment-auth-trigger');
-        const commentUserStatus = document.getElementById('comment-user-status');
-        const googleSigninBtn = document.getElementById('google-signin-btn');
-        const emailAuthForm = document.getElementById('email-auth-form');
-        const commentForm = document.getElementById('comment-form');
-        const commentInput = document.getElementById('comment-input');
-        const commentsList = document.getElementById('comments-list');
-        const noCommentsMsg = document.getElementById('no-comments-msg');
 
         function showCommunityPage(e) {
             if (e) e.preventDefault();
@@ -793,6 +811,10 @@
         });
 
         function showAuthModal() {
+            if (authErrorMsg) {
+                authErrorMsg.textContent = '';
+                authErrorMsg.classList.add('hidden');
+            }
             authModal.classList.remove('hidden');
             authModal.classList.add('flex');
         }
@@ -802,66 +824,12 @@
             authModal.classList.remove('flex');
         }
 
-        function setSignedInUser(name, provider) {
-            currentUser = { name, provider };
-            commentUserStatus.innerHTML = `Posting as <strong class="text-t8gold">${name}</strong> (${provider})`;
-            commentAuthTrigger.classList.add('hidden');
-            if (openAuthDesktop) openAuthDesktop.textContent = name;
-            if (openAuthMobile) openAuthMobile.textContent = `Signed in: ${name}`;
-            if (openAuthMobileBar) openAuthMobileBar.textContent = name;
-            hideAuthModal();
-            modalText.textContent = `Welcome to Team T8Lx, ${name}! You're signed in via ${provider}.`;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
         [openAuthDesktop, openAuthMobile, openAuthMobileBar, commentAuthTrigger].forEach(btn => {
             if (btn) btn.addEventListener('click', showAuthModal);
         });
         closeAuthModal.addEventListener('click', hideAuthModal);
         authModal.addEventListener('click', (e) => {
             if (e.target === authModal) hideAuthModal();
-        });
-
-        googleSigninBtn.addEventListener('click', () => {
-            setSignedInUser('Google Player', 'Google');
-        });
-
-        emailAuthForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const name = document.getElementById('auth-name').value.trim();
-            if (!name) return;
-            setSignedInUser(name, 'Email');
-            emailAuthForm.reset();
-        });
-
-        commentForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const text = commentInput.value.trim();
-            if (!text) return;
-
-            if (noCommentsMsg) noCommentsMsg.classList.add('hidden');
-
-            const author = currentUser ? currentUser.name : 'Guest';
-            const initial = author.charAt(0).toUpperCase();
-            const card = document.createElement('div');
-            card.className = 'liquid-glass rounded-3xl p-5 sm:p-6';
-            card.innerHTML = `
-                <div class="flex items-center justify-between mb-2">
-                    <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-full bg-t8gold/20 text-t8gold flex items-center justify-center font-bold text-sm"></div>
-                        <span class="font-semibold text-white"></span>
-                    </div>
-                    <span class="text-xs text-gray-400">Just now</span>
-                </div>
-                <p class="text-gray-300 text-sm sm:text-base"></p>
-            `;
-            card.querySelector('.rounded-full').textContent = initial;
-            card.querySelector('.font-semibold').textContent = author;
-            card.querySelector('p').textContent = text;
-
-            commentsList.prepend(card);
-            commentInput.value = '';
         });
 
         // Smooth Scroll Reveal Animation
@@ -882,73 +850,177 @@
         import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
+        const authErrorEl = document.getElementById('auth-error-msg');
+        function showAuthError(message) {
+            if (authErrorEl) {
+                authErrorEl.textContent = message;
+                authErrorEl.classList.remove('hidden');
+            }
+        }
+        function clearAuthError() {
+            if (authErrorEl) {
+                authErrorEl.textContent = '';
+                authErrorEl.classList.add('hidden');
+            }
+        }
+
+        function formatFirebaseAuthError(err) {
+            const code = err && err.code ? err.code : '';
+            const map = {
+                'auth/operation-not-allowed': 'This sign-in method is not enabled yet in Firebase Console (Authentication → Sign-in method).',
+                'auth/unauthorized-domain': 'This domain is not authorized for Google Sign-In. Add your domain in Firebase Console → Authentication → Settings → Authorized domains.',
+                'auth/popup-blocked': 'The sign-in popup was blocked by the browser or preview window. Allow popups and try again.',
+                'auth/popup-closed-by-user': 'Sign-in popup was closed before finishing.',
+                'auth/email-already-in-use': 'That email is already registered. Switch to "Sign In" below.',
+                'auth/invalid-credential': 'Incorrect email or password. Please check and try again.',
+                'auth/weak-password': 'Password must be at least 6 characters.',
+                'auth/invalid-email': 'Please enter a valid email address.',
+                'auth/network-request-failed': 'Network error. Please check your internet connection.'
+            };
+            return map[code] || (err && err.message ? err.message : 'Sign-in failed. Please try again.');
+        }
+
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const auth = getAuth(app);
+        const hasFirebaseConfig = typeof __firebase_config !== 'undefined' && __firebase_config;
+        let db = null;
+        let auth = null;
+        let commentsRef = null;
+
+        if (hasFirebaseConfig) {
+            try {
+                const firebaseConfig = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                commentsRef = collection(db, 'artifacts', appId, 'public', 'data', 'community_comments');
+            } catch (err) {
+                console.error('Firebase init error:', err);
+                showAuthError('Firebase configuration is invalid or missing.');
+            }
+        }
 
         const commentsListEl = document.getElementById('comments-list');
         const commentFormEl = document.getElementById('comment-form');
         const commentInputEl = document.getElementById('comment-input');
-        const commentsRef = collection(db, 'artifacts', appId, 'public', 'data', 'community_comments');
+        const commentMediaFileEl = document.getElementById('comment-media-file');
+        const commentMediaPreviewWrap = document.getElementById('comment-media-preview-wrap');
+        const commentMediaPreview = document.getElementById('comment-media-preview');
+        const clearCommentMediaBtn = document.getElementById('clear-comment-media');
+        const commentMediaErrorEl = document.getElementById('comment-media-error');
         const googleBtnEl = document.getElementById('google-signin-btn');
         const googleProvider = new GoogleAuthProvider();
 
-        // Email Sign-Up / Sign-In toggle elements
-        let isSignInMode = false;
-        const emailFormEl = document.getElementById('email-auth-form');
-        const authNameInput = document.getElementById('auth-name');
-        const authEmailInput = document.getElementById('auth-email');
-        const authPasswordInput = document.getElementById('auth-password');
-        const emailSubmitBtn = document.getElementById('email-auth-submit');
-        const authToggleText = document.getElementById('auth-toggle-text');
-        const authToggleBtn = document.getElementById('auth-toggle-btn');
+        // Track attached image/GIF data URL
+        let selectedMediaUrl = '';
 
-        if (authToggleBtn) {
-            authToggleBtn.addEventListener('click', () => {
-                isSignInMode = !isSignInMode;
-                if (isSignInMode) {
-                    authNameInput.classList.add('hidden');
-                    authNameInput.removeAttribute('required');
-                    emailSubmitBtn.textContent = 'Sign In';
-                    authToggleText.textContent = "Don't have an account?";
-                    authToggleBtn.textContent = 'Create Account';
-                } else {
-                    authNameInput.classList.remove('hidden');
-                    authNameInput.setAttribute('required', 'required');
-                    emailSubmitBtn.textContent = 'Create Account';
-                    authToggleText.textContent = 'Already have an account?';
-                    authToggleBtn.textContent = 'Sign In';
+        function showMediaError(msg) {
+            if (!commentMediaErrorEl) return;
+            commentMediaErrorEl.textContent = msg;
+            commentMediaErrorEl.classList.remove('hidden');
+        }
+
+        function clearMediaError() {
+            if (!commentMediaErrorEl) return;
+            commentMediaErrorEl.textContent = '';
+            commentMediaErrorEl.classList.add('hidden');
+        }
+
+        function clearSelectedMedia() {
+            selectedMediaUrl = '';
+            if (commentMediaFileEl) commentMediaFileEl.value = '';
+            if (commentMediaPreview) commentMediaPreview.src = '';
+            if (commentMediaPreviewWrap) commentMediaPreviewWrap.classList.add('hidden');
+            clearMediaError();
+        }
+
+        if (clearCommentMediaBtn) {
+            clearCommentMediaBtn.addEventListener('click', clearSelectedMedia);
+        }
+
+        if (commentMediaFileEl) {
+            commentMediaFileEl.addEventListener('change', (e) => {
+                clearMediaError();
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+
+                // Keep uploaded files under 700KB so they fit within Firestore document limits
+                if (file.size > 700 * 1024) {
+                    showMediaError('File is too large (max 700 KB). Please choose a smaller image or GIF.');
+                    commentMediaFileEl.value = '';
+                    return;
                 }
+
+                const reader = new FileReader();
+                reader.onload = () => {
+                    selectedMediaUrl = reader.result;
+                    if (commentMediaPreview) commentMediaPreview.src = selectedMediaUrl;
+                    if (commentMediaPreviewWrap) commentMediaPreviewWrap.classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
             });
         }
 
         // Update UI when a real Google or Email user is signed in
-        onAuthStateChanged(auth, (user) => {
-            const hasRealProvider = user && !user.isAnonymous && user.providerData && user.providerData.length > 0;
-            if (hasRealProvider) {
-                const name = user.displayName || (user.email ? user.email.split('@')[0] : 'Player');
-                const providerLabel = user.providerData[0].providerId === 'google.com' ? 'Google' : 'Email';
-                const statusEl = document.getElementById('comment-user-status');
-                const triggerEl = document.getElementById('comment-auth-trigger');
-                const desktopBtn = document.getElementById('open-auth-desktop');
-                const mobileBtn = document.getElementById('open-auth-mobile');
-                const mobileBarBtn = document.getElementById('open-auth-mobile-bar');
+        if (auth) {
+            onAuthStateChanged(auth, (user) => {
+                const hasRealProvider = user && !user.isAnonymous && user.providerData && user.providerData.length > 0;
+                if (hasRealProvider) {
+                    const name = user.displayName || (user.email ? user.email.split('@')[0] : 'Player');
+                    const providerLabel = user.providerData[0].providerId === 'google.com' ? 'Google' : 'Email';
+                    const statusEl = document.getElementById('comment-user-status');
+                    const triggerEl = document.getElementById('comment-auth-trigger');
+                    const desktopBtn = document.getElementById('open-auth-desktop');
+                    const mobileBtn = document.getElementById('open-auth-mobile');
+                    const mobileBarBtn = document.getElementById('open-auth-mobile-bar');
 
-                if (statusEl) statusEl.innerHTML = `Posting as <strong class="text-t8gold">${name}</strong> (${providerLabel})`;
-                if (triggerEl) triggerEl.classList.add('hidden');
-                if (desktopBtn) desktopBtn.textContent = name;
-                if (mobileBtn) mobileBtn.textContent = `Signed in: ${name}`;
-                if (mobileBarBtn) mobileBarBtn.textContent = name;
-            }
-        });
+                    if (statusEl) statusEl.innerHTML = `Posting as <strong class="text-t8gold">${name}</strong> (${providerLabel})`;
+                    if (triggerEl) triggerEl.classList.add('hidden');
+                    if (desktopBtn) desktopBtn.textContent = name;
+                    if (mobileBtn) mobileBtn.textContent = `Signed in: ${name}`;
+                    if (mobileBarBtn) mobileBarBtn.textContent = name;
+                }
+            });
+        }
 
-        // Handle real Email & Password Sign-Up / Sign-In (overrides demo click handler)
+        // Handle real Google Sign-In via popup
+        if (googleBtnEl) {
+            googleBtnEl.addEventListener('click', async () => {
+                clearAuthError();
+                if (!auth) {
+                    showAuthError('Google Sign-In needs your Firebase config when hosted outside the preview.');
+                    return;
+                }
+                const authModalEl = document.getElementById('auth-modal');
+                const modalEl = document.getElementById('confirm-modal');
+                const modalTextEl = document.getElementById('modal-text');
+                try {
+                    const result = await signInWithPopup(auth, googleProvider);
+                    const name = result.user.displayName || (result.user.email ? result.user.email.split('@')[0] : 'Player');
+                    if (authModalEl) {
+                        authModalEl.classList.add('hidden');
+                        authModalEl.classList.remove('flex');
+                    }
+                    if (modalEl && modalTextEl) {
+                        modalTextEl.textContent = `Welcome to Team T8Lx, ${name}! You're signed in with Google.`;
+                        modalEl.classList.remove('hidden');
+                        modalEl.classList.add('flex');
+                    }
+                } catch (err) {
+                    console.error('Google Sign-In error:', err);
+                    showAuthError(formatFirebaseAuthError(err));
+                }
+            });
+        }
+
+        // Handle real Email & Password Sign-Up / Sign-In
         if (emailFormEl) {
             emailFormEl.addEventListener('submit', async (e) => {
                 e.preventDefault();
-                e.stopImmediatePropagation();
+                clearAuthError();
+                if (!auth) {
+                    showAuthError('Email Sign-In needs your Firebase config when hosted outside the preview.');
+                    return;
+                }
                 const authModalEl = document.getElementById('auth-modal');
                 const modalEl = document.getElementById('confirm-modal');
                 const modalTextEl = document.getElementById('modal-text');
@@ -981,13 +1053,9 @@
                     }
                 } catch (err) {
                     console.error('Email Auth error:', err);
-                    if (modalEl && modalTextEl) {
-                        modalTextEl.textContent = err.message || 'Authentication failed. Please check your details and try again.';
-                        modalEl.classList.remove('hidden');
-                        modalEl.classList.add('flex');
-                    }
+                    showAuthError(formatFirebaseAuthError(err));
                 }
-            }, true);
+            });
         }
 
         function renderComments(items) {
@@ -1004,6 +1072,7 @@
             items.forEach(data => {
                 const author = data.author || 'Guest';
                 const text = data.text || '';
+                const mediaUrl = data.mediaUrl || '';
                 const initial = author.charAt(0).toUpperCase();
                 const timeText = data.createdAt ? new Date(data.createdAt).toLocaleString() : 'Just now';
 
@@ -1022,12 +1091,27 @@
                 card.querySelector('.rounded-full').textContent = initial;
                 card.querySelector('.font-semibold').textContent = author;
                 card.querySelector('.text-xs').textContent = timeText;
-                card.querySelector('p').textContent = text;
+                const textEl = card.querySelector('p');
+                if (text) {
+                    textEl.textContent = text;
+                } else {
+                    textEl.remove();
+                }
+                if (mediaUrl) {
+                    const img = document.createElement('img');
+                    img.src = mediaUrl;
+                    img.alt = `Attachment from ${author}`;
+                    img.loading = 'lazy';
+                    img.className = 'mt-3 max-h-80 w-auto max-w-full rounded-2xl border border-white/15 object-contain bg-black/25';
+                    img.onerror = () => { img.remove(); };
+                    card.appendChild(img);
+                }
                 commentsListEl.appendChild(card);
             });
         }
 
         async function initPersistentComments() {
+            if (!auth || !commentsRef) return;
             try {
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                     await signInWithCustomToken(auth, __initial_auth_token);
@@ -1051,11 +1135,15 @@
 
             commentFormEl.addEventListener('submit', async (e) => {
                 e.preventDefault();
-                e.stopImmediatePropagation();
+                clearMediaError();
                 if (!auth.currentUser) return;
 
                 const text = commentInputEl.value.trim();
-                if (!text) return;
+                const mediaUrl = selectedMediaUrl;
+                if (!text && !mediaUrl) {
+                    showMediaError('Please write a comment or attach an image/GIF.');
+                    return;
+                }
 
                 const authorEl = document.querySelector('#comment-user-status strong');
                 const author = authorEl ? authorEl.textContent.trim() : 'Guest';
@@ -1064,13 +1152,16 @@
                     await addDoc(commentsRef, {
                         author,
                         text,
+                        mediaUrl,
                         createdAt: Date.now()
                     });
                     commentInputEl.value = '';
+                    clearSelectedMedia();
                 } catch (err) {
                     console.error('Comment post error:', err);
+                    showMediaError('Could not post comment. If you attached an image, try a smaller file or a direct URL.');
                 }
-            }, true);
+            });
         }
 
         initPersistentComments();
