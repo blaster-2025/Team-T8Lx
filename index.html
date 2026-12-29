@@ -30,79 +30,137 @@
         }
     </script>
     <style>
+        /* Silky Global Motion Tokens */
+        :root {
+            --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-spring: cubic-bezier(0.22, 1.12, 0.36, 1);
+        }
+        html {
+            scroll-behavior: smooth;
+        }
         /* Smooth Floating Logo Animation */
         @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+            50% { transform: translate3d(0, -10px, 0) rotate(0.4deg); }
         }
         .animate-float {
-            animation: floatSlow 4.5s ease-in-out infinite;
+            animation: floatSlow 6s ease-in-out infinite;
+            will-change: transform;
+            backface-visibility: hidden;
         }
         /* Scroll Reveal Animation */
         .reveal {
             opacity: 0;
-            transform: translateY(30px) scale(0.96);
-            transition: opacity 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform: translate3d(0, 22px, 0) scale(0.985);
+            transition:
+                opacity 0.9s var(--ease-smooth),
+                transform 0.95s var(--ease-smooth);
+            will-change: transform, opacity;
+            backface-visibility: hidden;
         }
         .reveal.active {
             opacity: 1;
-            transform: translateY(0) scale(1);
+            transform: translate3d(0, 0, 0) scale(1);
         }
         /* Card Hover Glow & Bouncy Spring */
         .card-glow {
-            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+            transition:
+                transform 0.55s var(--ease-smooth),
+                border-color 0.45s var(--ease-smooth),
+                box-shadow 0.55s var(--ease-smooth);
+            will-change: transform;
+            backface-visibility: hidden;
+            transform: translateZ(0);
         }
         .card-glow:hover {
-            transform: translateY(-8px) scale(1.025);
-            box-shadow: 
-                0 24px 48px -12px rgba(245, 184, 0, 0.25),
-                inset 0 1px 1px rgba(255, 255, 255, 0.45),
-                inset 0 -1px 2px rgba(255, 255, 255, 0.1);
+            transform: translate3d(0, -7px, 0) scale(1.018);
+            box-shadow:
+                0 28px 56px -14px rgba(245, 184, 0, 0.26),
+                0 0 24px -6px rgba(255, 140, 0, 0.14),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.5),
+                inset 0 -1px 2px rgba(255, 255, 255, 0.12);
         }
         .card-glow:active {
-            transform: scale(0.97);
+            transform: translate3d(0, -2px, 0) scale(0.98);
+            transition-duration: 0.22s;
         }
-        /* Bouncy Interactive Buttons */
+        /* Bouncy Interactive Buttons with Subtle Sheen Sweep */
         .bouncy-btn {
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            transition:
+                transform 0.48s var(--ease-smooth),
+                filter 0.35s var(--ease-smooth),
+                box-shadow 0.45s var(--ease-smooth),
+                background-color 0.35s var(--ease-smooth),
+                color 0.35s var(--ease-smooth);
+            will-change: transform;
+            backface-visibility: hidden;
+            transform: translateZ(0);
+        }
+        .bouncy-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+            transform: skewX(-22deg);
+            transition: left 0.8s var(--ease-smooth);
+            pointer-events: none;
         }
         .bouncy-btn:hover {
-            transform: scale(1.05) translateY(-2px);
+            transform: translate3d(0, -2px, 0) scale(1.032);
+            box-shadow: 0 12px 28px -8px rgba(245, 184, 0, 0.35);
+        }
+        .bouncy-btn:hover::after {
+            left: 140%;
         }
         .bouncy-btn:active {
-            transform: scale(0.94);
+            transform: translate3d(0, 0, 0) scale(0.955);
+            transition-duration: 0.18s;
         }
-        /* Apple-Style Real Liquid Glass Surface */
+        /* Premium Apple-Style Liquid Glass Surface */
         .liquid-glass {
             position: relative;
             background: linear-gradient(
                 145deg,
-                rgba(255, 255, 255, 0.16) 0%,
+                rgba(255, 255, 255, 0.15) 0%,
                 rgba(255, 255, 255, 0.05) 35%,
                 rgba(255, 255, 255, 0.015) 100%
             );
             backdrop-filter: blur(36px) saturate(210%) brightness(1.08);
             -webkit-backdrop-filter: blur(36px) saturate(210%) brightness(1.08);
             border: 1px solid rgba(255, 255, 255, 0.22);
-            border-top-color: rgba(255, 255, 255, 0.45);
-            border-left-color: rgba(255, 255, 255, 0.32);
+            border-top-color: rgba(255, 255, 255, 0.48);
+            border-left-color: rgba(255, 255, 255, 0.34);
             box-shadow:
                 0 20px 50px rgba(0, 0, 0, 0.55),
-                inset 0 1.5px 1px rgba(255, 255, 255, 0.38),
-                inset 0 -1px 2px rgba(0, 0, 0, 0.25);
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.4),
+                inset 0 -1px 2px rgba(0, 0, 0, 0.28),
+                inset 1px 0 0 rgba(255, 255, 255, 0.14);
+            overflow: hidden;
+        }
+        .liquid-glass::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, transparent 40%, rgba(245, 184, 0, 0.05) 100%);
+            pointer-events: none;
         }
         .liquid-nav {
             background: linear-gradient(
                 180deg,
-                rgba(255, 255, 255, 0.1) 0%,
-                rgba(12, 12, 16, 0.48) 100%
+                rgba(255, 255, 255, 0.12) 0%,
+                rgba(12, 12, 16, 0.52) 100%
             );
-            backdrop-filter: blur(32px) saturate(220%) brightness(1.05);
-            -webkit-backdrop-filter: blur(32px) saturate(220%) brightness(1.05);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(34px) saturate(220%) brightness(1.06);
+            -webkit-backdrop-filter: blur(34px) saturate(220%) brightness(1.06);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.24);
             box-shadow:
                 0 10px 36px rgba(0, 0, 0, 0.45),
-                inset 0 1px 0 rgba(255, 255, 255, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.26),
                 inset 0 -1px 0 rgba(255, 255, 255, 0.08);
         }
         .liquid-input {
@@ -130,40 +188,181 @@
             0%, 100% { transform: translate(0, 0) scale(1); }
             50% { transform: translate(70px, 80px) scale(1.18); }
         }
-        .blob-1 { animation: driftBlob1 18s ease-in-out infinite; }
-        .blob-2 { animation: driftBlob2 22s ease-in-out infinite; }
-        .blob-3 { animation: driftBlob3 26s ease-in-out infinite; }
-        /* Liquid Drop Mobile Menu Animation (GPU-Optimized) */
-        @keyframes liquidDropIn {
-            0% {
-                opacity: 0;
-                transform: translate3d(0, -14px, 0) scale(0.18);
-                border-radius: 9999px;
-            }
-            60% {
-                opacity: 1;
-                transform: translate3d(0, 4px, 0) scale(1.03);
-                border-radius: 1.75rem;
-            }
-            100% {
-                opacity: 1;
-                transform: translate3d(0, 0, 0) scale(1);
-                border-radius: 0 0 1.5rem 1.5rem;
-            }
-        }
-        #mobile-menu {
-            transform-origin: calc(100% - 2.25rem) -1rem;
-            will-change: transform, opacity;
-            overflow: hidden;
-        }
-        #mobile-menu.drop-open {
-            animation: liquidDropIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
+        .blob-1 { animation: driftBlob1 22s ease-in-out infinite; will-change: transform; }
+        .blob-2 { animation: driftBlob2 26s ease-in-out infinite; will-change: transform; }
+        .blob-3 { animation: driftBlob3 30s ease-in-out infinite; will-change: transform; }
+
+        /* Centered Mobile Hamburger Liquid Menu */
         #mobile-menu-btn {
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
+            transition: transform 0.42s var(--ease-smooth), background-color 0.32s var(--ease-smooth);
         }
         #mobile-menu-btn:active {
-            transform: scale(0.85);
+            transform: scale(0.88);
+        }
+        #mobile-menu {
+            position: fixed !important;
+            top: 50%;
+            left: 50%;
+            width: min(86vw, 310px);
+            transform: translate3d(
+                calc(-50% + var(--menu-origin-dx, 0px)),
+                calc(-50% + var(--menu-origin-dy, -180px)),
+                0
+            ) scale(0.14);
+            border-radius: 2rem;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition:
+                transform 0.56s var(--ease-spring),
+                opacity 0.34s var(--ease-smooth),
+                visibility 0.34s var(--ease-smooth);
+            will-change: transform, opacity;
+            backface-visibility: hidden;
+        }
+        #mobile-menu.is-open {
+            transform: translate3d(-50%, -50%, 0) scale(1);
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        /* Staggered silky entrance for menu links */
+        #mobile-menu .mobile-link {
+            opacity: 0;
+            transform: translate3d(0, 10px, 0);
+            transition:
+                opacity 0.42s var(--ease-smooth),
+                transform 0.48s var(--ease-smooth),
+                background-color 0.28s var(--ease-smooth),
+                color 0.28s var(--ease-smooth);
+        }
+        #mobile-menu.is-open .mobile-link {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+        #mobile-menu.is-open .mobile-link:nth-child(1) { transition-delay: 0.08s; }
+        #mobile-menu.is-open .mobile-link:nth-child(2) { transition-delay: 0.13s; }
+        #mobile-menu.is-open .mobile-link:nth-child(3) { transition-delay: 0.18s; }
+        #mobile-menu.is-open .mobile-link:nth-child(4) { transition-delay: 0.23s; }
+        #mobile-menu.is-open .mobile-link:nth-child(5) { transition-delay: 0.28s; }
+        #mobile-menu-close {
+            transition: transform 0.4s var(--ease-smooth), background-color 0.25s ease, color 0.25s ease;
+        }
+        #mobile-menu-close:hover {
+            transform: rotate(90deg) scale(1.06);
+        }
+        #mobile-menu-close:active {
+            transform: rotate(90deg) scale(0.9);
+        }
+        #mobile-menu-backdrop {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.38s var(--ease-smooth), visibility 0.38s var(--ease-smooth);
+        }
+        #mobile-menu-backdrop.is-open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        /* Centered Square Rounded Liquid Device Info Modal */
+        #device-modal {
+            position: fixed !important;
+            top: 50%;
+            left: 50%;
+            width: min(88vw, 340px);
+            max-width: calc(100vw - 2rem);
+            min-height: 310px;
+            max-height: 90vh;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            transform: translate3d(
+                calc(-50% + var(--device-origin-dx, 0px)),
+                calc(-50% + var(--device-origin-dy, 0px)),
+                0
+            ) scale(0.14);
+            border-radius: 2rem;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition:
+                transform 0.56s var(--ease-spring),
+                opacity 0.34s var(--ease-smooth),
+                visibility 0.34s var(--ease-smooth);
+            will-change: transform, opacity;
+            backface-visibility: hidden;
+        }
+        #device-modal.is-open {
+            transform: translate3d(-50%, -50%, 0) scale(1);
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        /* Staggered silky entrance for device spec rows */
+        #device-modal .spec-row {
+            opacity: 0;
+            transform: translate3d(0, 10px, 0);
+            transition:
+                opacity 0.4s var(--ease-smooth),
+                transform 0.46s var(--ease-smooth);
+        }
+        #device-modal.is-open .spec-row {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+        #device-modal.is-open .spec-row:nth-child(1) { transition-delay: 0.08s; }
+        #device-modal.is-open .spec-row:nth-child(2) { transition-delay: 0.14s; }
+        #device-modal.is-open .spec-row:nth-child(3) { transition-delay: 0.2s; }
+        #device-modal-backdrop {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.38s var(--ease-smooth), visibility 0.38s var(--ease-smooth);
+        }
+        #device-modal-backdrop.is-open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        /* Community Page Expand / Contract Animation */
+        #community {
+            transform-origin: center center;
+            opacity: 0;
+            transform: translate3d(0, 32px, 0) scale(0.78);
+            filter: blur(8px);
+            transition:
+                opacity 0.48s var(--ease-smooth),
+                transform 0.58s var(--ease-spring),
+                filter 0.48s var(--ease-smooth);
+            will-change: transform, opacity, filter;
+            backface-visibility: hidden;
+        }
+        #community.is-open {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+            filter: blur(0);
+        }
+        #community .community-card {
+            transform: scale(0.92);
+            opacity: 0;
+            transition:
+                transform 0.55s var(--ease-spring) 0.08s,
+                opacity 0.45s var(--ease-smooth) 0.08s;
+        }
+        #community.is-open .community-card {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        /* Accessibility: respect reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
@@ -177,7 +376,7 @@
     </div>
 
     <!-- ==================== NAVIGATION BAR ==================== -->
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 liquid-nav">
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 liquid-nav">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <!-- Brand / Logo -->
@@ -209,13 +408,13 @@
                     <a href="#community" class="text-gray-300 hover:text-t8gold transition-colors">Community</a>
                     <a href="#about" class="text-gray-300 hover:text-t8gold transition-colors">About</a>
                     <a href="#tryouts" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-t8gold to-t8amber text-black font-bold hover:brightness-110 bouncy-btn shadow-lg shadow-t8gold/20">
-                        Join Us
+                        Apply for Team T8Lx
                     </a>
                 </nav>
 
                 <!-- Mobile Controls: Menu Button -->
                 <div class="flex md:hidden items-center gap-2">
-                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="p-2 rounded-lg text-gray-300 hover:text-t8gold hover:bg-white/5 transition-colors">
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="p-2 rounded-lg text-gray-300 hover:text-t8gold hover:bg-white/5 transition-colors">
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                         </svg>
@@ -223,16 +422,55 @@
                 </div>
             </div>
         </div>
-
-        <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="hidden md:hidden liquid-glass border-x-0 border-b-0 rounded-b-3xl px-4 pt-3 pb-5 space-y-2">
-            <a href="#home" class="mobile-link block px-4 py-2.5 rounded-2xl text-gray-200 hover:bg-white/10 hover:text-t8gold font-medium">Home</a>
-            <a href="#roster" class="mobile-link block px-4 py-2.5 rounded-2xl text-gray-200 hover:bg-white/10 hover:text-t8gold font-medium">Roster</a>
-            <a href="#community" class="mobile-link block px-4 py-2.5 rounded-2xl text-gray-200 hover:bg-white/10 hover:text-t8gold font-medium">Community</a>
-            <a href="#about" class="mobile-link block px-4 py-2.5 rounded-2xl text-gray-200 hover:bg-white/10 hover:text-t8gold font-medium">About</a>
-            <a href="#tryouts" class="mobile-link block px-4 py-2.5 rounded-full bg-gradient-to-r from-t8gold to-t8amber text-black font-bold text-center mt-2 bouncy-btn">Join Us</a>
-        </div>
     </header>
+
+    <!-- ==================== CENTERED MOBILE LIQUID MENU ==================== -->
+    <div id="mobile-menu-backdrop" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md"></div>
+    <div id="mobile-menu" role="dialog" aria-modal="true" class="z-[60] liquid-glass p-6 shadow-2xl">
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+            <div class="flex items-center gap-2.5">
+                <svg viewBox="0 0 100 100" class="h-7 w-7 drop-shadow-[0_0_8px_rgba(245,184,0,0.4)]" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="t8GoldMenu" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFF7B2"/>
+                            <stop offset="45%" stop-color="#F5B800"/>
+                            <stop offset="100%" stop-color="#B85D00"/>
+                        </linearGradient>
+                    </defs>
+                    <path fill="url(#t8GoldMenu)" d="M20 68 L14 48 L28 52 L22 30 L38 38 L42 18 L54 32 L68 20 L66 36 L82 32 L78 46 L88 54 L76 62 L64 60 L58 72 L46 66 L36 78 L28 66 Z"/>
+                    <path fill="#08080A" d="M58 44 L69 42 L65 49 Z"/>
+                    <path fill="#08080A" d="M68 54 L82 54 L74 59 Z"/>
+                </svg>
+                <span class="font-gaming text-2xl font-bold uppercase tracking-wider text-white">
+                    Team <span class="text-t8gold">T8Lx</span>
+                </span>
+            </div>
+            <button id="mobile-menu-close" type="button" aria-label="Close menu" class="p-2 rounded-full bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <nav class="mt-4 flex flex-col gap-1.5">
+            <a href="#home" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold hover:bg-white/10">
+                <svg class="w-4 h-4 text-t8gold/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                Home
+            </a>
+            <a href="#roster" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold hover:bg-white/10">
+                <svg class="w-4 h-4 text-t8gold/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                Roster
+            </a>
+            <a href="#community" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold hover:bg-white/10">
+                <svg class="w-4 h-4 text-t8gold/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
+                Community
+            </a>
+            <a href="#about" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold hover:bg-white/10">
+                <svg class="w-4 h-4 text-t8gold/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                About
+            </a>
+            <a href="#tryouts" class="mobile-link mt-2 py-3 rounded-full bg-gradient-to-r from-t8gold to-t8amber text-black font-bold uppercase tracking-wider text-xs text-center hover:brightness-110 bouncy-btn shadow-lg shadow-t8gold/20">Apply for Team T8Lx</a>
+        </nav>
+    </div>
 
     <div id="home-view">
     <!-- ==================== HERO SECTION ==================== -->
@@ -302,9 +540,9 @@
         </div>
     </section>
 
-    <!-- ==================== STATS BANNER ==================== -->
-    <section class="liquid-glass border-x-0">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- ==================== STATS BANNER (ROUNDED OUTER BORDER) ==================== -->
+    <section class="px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto liquid-glass rounded-3xl px-4 sm:px-6 lg:px-8 py-12">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center reveal">
                 <div>
                     <div class="font-gaming text-4xl sm:text-5xl font-bold text-t8gold">1</div>
@@ -347,12 +585,23 @@
                     <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
                         <span>Role: <strong class="text-white">Entry / IGL</strong></span>
                     </div>
-                    <a href="https://www.instagram.com/kattar_hindu_deeep?cnvx=cjFoYXZxZjFwbG12" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-                       class="mt-4 inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                        </svg>
-                    </a>
+                    <div class="mt-4 flex items-center gap-2.5">
+                        <button type="button" class="device-toggle-btn flex-1 px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 hover:border-t8gold/50 text-xs font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold flex items-center justify-center gap-2 transition-colors bouncy-btn"
+                            data-player="T8LxDEVIL"
+                            data-role="IGL / Captain"
+                            data-device="PC"
+                            data-processor="RTX 4060 (GPU)"
+                            data-fps="120 FPS">
+                            <svg class="w-4 h-4 text-t8gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            Device Info
+                        </button>
+                        <a href="https://www.instagram.com/kattar_hindu_deeep?cnvx=cjFoYXZxZjFwbG12" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                           class="inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- Player 2: T8LxWHITE -->
@@ -366,12 +615,23 @@
                     <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
                         <span>Role: <strong class="text-white">Fragger</strong></span>
                     </div>
-                    <a href="https://www.instagram.com/darkofficer2022?jplx=cmRmYjRjcHFmb293" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-                       class="mt-4 inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                        </svg>
-                    </a>
+                    <div class="mt-4 flex items-center gap-2.5">
+                        <button type="button" class="device-toggle-btn flex-1 px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 hover:border-t8gold/50 text-xs font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold flex items-center justify-center gap-2 transition-colors bouncy-btn"
+                            data-player="T8LxWHITE"
+                            data-role="Fragger"
+                            data-device="Motorola Edge 60 Fusion"
+                            data-processor="Dimensity 7400"
+                            data-fps="90 FPS">
+                            <svg class="w-4 h-4 text-t8gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                            Device Info
+                        </button>
+                        <a href="https://www.instagram.com/darkofficer2022?jplx=cmRmYjRjcHFmb293" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                           class="inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- Player 3: T8LxBLASTER -->
@@ -385,12 +645,23 @@
                     <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
                         <span>Role: <strong class="text-white">Support</strong></span>
                     </div>
-                    <a href="https://www.instagram.com/domain_blaster?knvt=NDZ5YWRsZ29ib3gz" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-                       class="mt-4 inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                        </svg>
-                    </a>
+                    <div class="mt-4 flex items-center gap-2.5">
+                        <button type="button" class="device-toggle-btn flex-1 px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 hover:border-t8gold/50 text-xs font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold flex items-center justify-center gap-2 transition-colors bouncy-btn"
+                            data-player="T8LxBLASTER"
+                            data-role="Support"
+                            data-device="Poco X7 Pro"
+                            data-processor="Dimensity 8400 Ultra"
+                            data-fps="120 FPS">
+                            <svg class="w-4 h-4 text-t8gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                            Device Info
+                        </button>
+                        <a href="https://www.instagram.com/domain_blaster?knvt=NDZ5YWRsZ29ib3gz" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                           class="inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- Player 4: T8LxSOUL -->
@@ -404,12 +675,23 @@
                     <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
                         <span>Role: <strong class="text-white">Assaulter</strong></span>
                     </div>
-                    <a href="https://www.instagram.com/otaku_souln?fqnt=MWRvZGFjOG56bjNkdA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-                       class="mt-4 inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                        </svg>
-                    </a>
+                    <div class="mt-4 flex items-center gap-2.5">
+                        <button type="button" class="device-toggle-btn flex-1 px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 hover:border-t8gold/50 text-xs font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold flex items-center justify-center gap-2 transition-colors bouncy-btn"
+                            data-player="T8LxSOUL"
+                            data-role="Assaulter"
+                            data-device="Realme Narzo 80 Pro"
+                            data-processor="Dimensity 7400 Turbo"
+                            data-fps="90 FPS">
+                            <svg class="w-4 h-4 text-t8gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                            Device Info
+                        </button>
+                        <a href="https://www.instagram.com/otaku_souln?fqnt=MWRvZGFjOG56bjNkdA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                           class="inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- Player 5: T8LxGOD -->
@@ -423,12 +705,23 @@
                     <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
                         <span>Role: <strong class="text-white">Sniper</strong></span>
                     </div>
-                    <a href="https://www.instagram.com/pritidhar_official?bqrl=cTZyeDQxNmFscWpp" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-                       class="mt-4 inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                        </svg>
-                    </a>
+                    <div class="mt-4 flex items-center gap-2.5">
+                        <button type="button" class="device-toggle-btn flex-1 px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 hover:border-t8gold/50 text-xs font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold flex items-center justify-center gap-2 transition-colors bouncy-btn"
+                            data-player="T8LxGOD"
+                            data-role="Sniper"
+                            data-device="Samsung M01 Core"
+                            data-processor="—"
+                            data-fps="30 FPS">
+                            <svg class="w-4 h-4 text-t8gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                            Device Info
+                        </button>
+                        <a href="https://www.instagram.com/pritidhar_official?bqrl=cTZyeDQxNmFscWpp" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                           class="inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- Player 6: T8LxGAMER -->
@@ -442,12 +735,23 @@
                     <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
                         <span>Role: <strong class="text-white">All-Rounder</strong></span>
                     </div>
-                    <a href="https://www.instagram.com/t8lxking?bqrl=dmRteDFnN2hzNGJ3" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-                       class="mt-4 inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                        </svg>
-                    </a>
+                    <div class="mt-4 flex items-center gap-2.5">
+                        <button type="button" class="device-toggle-btn flex-1 px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 hover:border-t8gold/50 text-xs font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold flex items-center justify-center gap-2 transition-colors bouncy-btn"
+                            data-player="T8LxGAMER"
+                            data-role="All-Rounder"
+                            data-device="iQOO 15R"
+                            data-processor="Snapdragon 8 Gen 5"
+                            data-fps="120 FPS (144 FPS w/ Q2 chip)">
+                            <svg class="w-4 h-4 text-t8gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                            Device Info
+                        </button>
+                        <a href="https://www.instagram.com/t8lxking?bqrl=dmRteDFnN2hzNGJ3" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                           class="inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -494,7 +798,7 @@
         <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
             <div class="text-center mb-10">
                 <span class="text-t8gold font-semibold uppercase tracking-widest text-sm">Recruiting</span>
-                <h2 class="font-gaming text-4xl sm:text-5xl font-bold uppercase mt-2">Join Team T8Lx</h2>
+                <h2 class="font-gaming text-4xl sm:text-5xl font-bold uppercase mt-2">Apply for Team T8Lx</h2>
                 <p class="text-gray-400 mt-2 text-sm">Think you have what it takes to wear the crest? Drop your details below.</p>
             </div>
             <form id="tryout-form" action="https://formsubmit.co/bp202763@gmail.com" method="POST" class="liquid-glass rounded-3xl p-6 sm:p-8 space-y-5">
@@ -519,8 +823,9 @@
                     </select>
                 </div>
                 <div>
-                    <label for="uid" class="block text-sm font-medium text-gray-300 mb-1.5">Game UID / Discord</label>
-                    <input id="uid" name="Game UID / Discord" type="text" required placeholder="e.g. 123456789 or shadow#0001"
+                    <label for="uid" class="block text-sm font-medium text-gray-300 mb-1.5">Game UID</label>
+                    <input id="uid" name="Game UID" type="text" inputmode="numeric" pattern="[0-9]+" required placeholder="e.g. 123456789"
+                           oninput="this.value = this.value.replace(/[^0-9]/g, '')"
                            class="w-full px-5 py-3 rounded-full liquid-input text-white placeholder-gray-500 focus:outline-none focus:border-t8gold transition-colors">
                 </div>
                 <button id="submit-btn" type="submit"
@@ -542,7 +847,7 @@
                 Back to Home
             </button>
 
-            <div class="liquid-glass rounded-3xl p-10 sm:p-16 text-center max-w-2xl mx-auto">
+            <div class="community-card liquid-glass rounded-3xl p-10 sm:p-16 text-center max-w-2xl mx-auto">
                 <div class="w-16 h-16 mx-auto mb-6 rounded-full bg-t8gold/15 border border-t8gold/30 flex items-center justify-center text-t8gold">
                     <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -588,7 +893,7 @@
 
     <!-- ==================== CONFIRMATION MODAL ==================== -->
     <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-md p-4">
-        <div class="liquid-glass rounded-3xl p-6 sm:p-8 max-w-md w-full text-center space-y-5 shadow-2xl border border-t8gold/30">
+        <div class="liquid-glass rounded-3xl p-6 sm:p-8 max-w-md w-full text-center space-y-5 shadow-2xl">
             <div class="w-14 h-14 mx-auto rounded-full bg-t8gold/20 flex items-center justify-center text-t8gold">
                 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
@@ -602,35 +907,141 @@
         </div>
     </div>
 
+    <!-- ==================== DEVICE INFO LIQUID MODAL ==================== -->
+    <div id="device-modal-backdrop" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md"></div>
+    <div id="device-modal" role="dialog" aria-modal="true" aria-labelledby="device-modal-player" class="z-[60] liquid-glass p-6 flex flex-col justify-between gap-4 shadow-2xl">
+        <div class="text-center pb-3 border-b border-white/10">
+            <span id="device-modal-role" class="text-[11px] font-semibold uppercase tracking-widest text-t8gold"></span>
+            <h3 id="device-modal-player" class="font-gaming text-3xl font-bold uppercase text-white mt-0.5"></h3>
+        </div>
+        <div class="my-auto space-y-2.5">
+            <div class="spec-row p-3 rounded-2xl liquid-input flex items-center justify-between gap-3 text-xs">
+                <span class="text-gray-400">Device</span>
+                <strong id="device-modal-device" class="text-white text-right"></strong>
+            </div>
+            <div class="spec-row p-3 rounded-2xl liquid-input flex items-center justify-between gap-3 text-xs">
+                <span class="text-gray-400">Processor / GPU</span>
+                <strong id="device-modal-processor" class="text-t8gold text-right"></strong>
+            </div>
+            <div class="spec-row p-3 rounded-2xl liquid-input flex items-center justify-between gap-3 text-xs">
+                <span class="text-gray-400">FPS</span>
+                <strong id="device-modal-fps" class="text-white text-right"></strong>
+            </div>
+        </div>
+        <button id="device-modal-close" type="button" class="w-full py-2.5 rounded-full bg-gradient-to-r from-t8gold to-t8amber text-black font-bold uppercase tracking-wider text-xs hover:brightness-110 bouncy-btn shadow-lg shadow-t8gold/20">
+            Close
+        </button>
+    </div>
+
     <script>
-        // Mobile Menu Toggle with Liquid Drop Animation
+        // Centered Mobile Hamburger Liquid Menu
         const mobileBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
 
-        function toggleMobileMenu() {
-            const isHidden = mobileMenu.classList.contains('hidden');
-            if (isHidden) {
-                mobileMenu.classList.remove('hidden');
-                mobileMenu.classList.remove('drop-open');
+        function updateMenuOrigin() {
+            if (!mobileBtn || !mobileMenu) return;
+            const rect = mobileBtn.getBoundingClientRect();
+            const dx = (rect.left + rect.width / 2) - window.innerWidth / 2;
+            const dy = (rect.top + rect.height / 2) - window.innerHeight / 2;
+            mobileMenu.style.setProperty('--menu-origin-dx', `${dx}px`);
+            mobileMenu.style.setProperty('--menu-origin-dy', `${dy}px`);
+        }
+
+        function closeMobileMenu() {
+            if (!mobileMenu || !mobileMenuBackdrop) return;
+            mobileMenu.classList.remove('is-open');
+            mobileMenuBackdrop.classList.remove('is-open');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        if (mobileBtn && mobileMenu && mobileMenuBackdrop) {
+            mobileBtn.addEventListener('click', () => {
+                // Disable transition while snapping the starting origin to the hamburger button
+                mobileMenu.style.transition = 'none';
+                updateMenuOrigin();
+                mobileMenu.classList.remove('is-open');
                 void mobileMenu.offsetWidth;
-                mobileMenu.classList.add('drop-open');
-            } else {
-                mobileMenu.classList.remove('drop-open');
-                mobileMenu.classList.add('hidden');
-            }
-        }
 
-        if (mobileBtn) {
-            mobileBtn.addEventListener('click', toggleMobileMenu);
-        }
-
-        // Close mobile menu when clicking a link
-        document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.remove('drop-open');
-                mobileMenu.classList.add('hidden');
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        mobileMenu.style.transition = '';
+                        mobileMenu.classList.add('is-open');
+                        mobileMenuBackdrop.classList.add('is-open');
+                        document.body.classList.add('overflow-hidden');
+                    });
+                });
             });
-        });
+
+            if (mobileMenuClose) mobileMenuClose.addEventListener('click', closeMobileMenu);
+            mobileMenuBackdrop.addEventListener('click', closeMobileMenu);
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', closeMobileMenu);
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 768) closeMobileMenu();
+                else updateMenuOrigin();
+            });
+        }
+
+        // Roster Device Info Centered Liquid Modal
+        const deviceModal = document.getElementById('device-modal');
+        const deviceModalBackdrop = document.getElementById('device-modal-backdrop');
+        const deviceModalClose = document.getElementById('device-modal-close');
+        const dmPlayer = document.getElementById('device-modal-player');
+        const dmRole = document.getElementById('device-modal-role');
+        const dmDevice = document.getElementById('device-modal-device');
+        const dmProcessor = document.getElementById('device-modal-processor');
+        const dmFps = document.getElementById('device-modal-fps');
+
+        function closeDeviceModal() {
+            if (!deviceModal || !deviceModalBackdrop) return;
+            deviceModal.classList.remove('is-open');
+            deviceModalBackdrop.classList.remove('is-open');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        if (deviceModal && deviceModalBackdrop && deviceModalClose) {
+            document.querySelectorAll('.device-toggle-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    dmPlayer.textContent = btn.dataset.player || '';
+                    dmRole.textContent = btn.dataset.role || '';
+                    dmDevice.textContent = btn.dataset.device || '';
+                    dmProcessor.textContent = btn.dataset.processor || '—';
+                    dmFps.textContent = btn.dataset.fps || '—';
+
+                    const rect = btn.getBoundingClientRect();
+                    const dx = (rect.left + rect.width / 2) - window.innerWidth / 2;
+                    const dy = (rect.top + rect.height / 2) - window.innerHeight / 2;
+
+                    deviceModal.style.transition = 'none';
+                    deviceModal.style.setProperty('--device-origin-dx', `${dx}px`);
+                    deviceModal.style.setProperty('--device-origin-dy', `${dy}px`);
+                    deviceModal.classList.remove('is-open');
+
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            deviceModal.style.transition = '';
+                            deviceModal.classList.add('is-open');
+                            deviceModalBackdrop.classList.add('is-open');
+                            document.body.classList.add('overflow-hidden');
+                        });
+                    });
+                });
+            });
+
+            deviceModalClose.addEventListener('click', closeDeviceModal);
+            deviceModalBackdrop.addEventListener('click', closeDeviceModal);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeDeviceModal();
+                    closeMobileMenu();
+                }
+            });
+        }
 
         // Tryout Form & Custom Modal (No alert())
         const form = document.getElementById('tryout-form');
@@ -650,7 +1061,7 @@
             formData.append('_template', 'table');
             formData.append('In-Game Name', ign);
             formData.append('Preferred Role', role);
-            formData.append('Game UID / Discord', uid);
+            formData.append('Game UID', uid);
 
             modalText.textContent = `Thanks, ${ign}! Your tryout application is being sent to Team T8Lx.`;
             modal.classList.remove('hidden');
@@ -689,28 +1100,51 @@
         const homeView = document.getElementById('home-view');
         const communityView = document.getElementById('community');
         const backToHomeBtn = document.getElementById('back-to-home-btn');
+        let communityTransitionTimer = null;
 
         function showCommunityPage(e) {
             if (e) e.preventDefault();
+            clearTimeout(communityTransitionTimer);
             homeView.classList.add('hidden');
             communityView.classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    communityView.classList.add('is-open');
+                });
+            });
         }
 
-        function showHomePage() {
-            communityView.classList.add('hidden');
-            homeView.classList.remove('hidden');
+        function showHomePage(targetHash) {
+            if (communityView.classList.contains('hidden')) return;
+            clearTimeout(communityTransitionTimer);
+            communityView.classList.remove('is-open');
+
+            communityTransitionTimer = setTimeout(() => {
+                communityView.classList.add('hidden');
+                homeView.classList.remove('hidden');
+                if (targetHash && targetHash !== '#home') {
+                    const targetEl = document.querySelector(targetHash);
+                    if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }, 420);
         }
 
         document.querySelectorAll('a[href="#community"]').forEach(link => {
             link.addEventListener('click', showCommunityPage);
         });
         document.querySelectorAll('a[href="#home"], a[href="#roster"], a[href="#about"], a[href="#tryouts"]').forEach(link => {
-            link.addEventListener('click', showHomePage);
+            link.addEventListener('click', (e) => {
+                if (!communityView.classList.contains('hidden')) {
+                    e.preventDefault();
+                    showHomePage(link.getAttribute('href'));
+                }
+            });
         });
         backToHomeBtn.addEventListener('click', () => {
-            showHomePage();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showHomePage('#home');
         });
 
         // Smooth Scroll Reveal Animation
