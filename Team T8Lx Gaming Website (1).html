@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team T8Lx | Official Gaming & Esports</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Rajdhani (Gaming Display) & Inter (Clean Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        gaming: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        t8gold: '#F5B800',
+                        t8amber: '#FF8C00',
+                        t8dark: '#08080A',
+                        t8card: '#121216',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth Floating Logo Animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px) scale(0.96);
+            transition: opacity 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        /* Card Hover Glow & Bouncy Spring */
+        .card-glow {
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .card-glow:hover {
+            transform: translateY(-8px) scale(1.025);
+            box-shadow: 
+                0 24px 48px -12px rgba(245, 184, 0, 0.25),
+                inset 0 1px 1px rgba(255, 255, 255, 0.45),
+                inset 0 -1px 2px rgba(255, 255, 255, 0.1);
+        }
+        .card-glow:active {
+            transform: scale(0.97);
+        }
+        /* Bouncy Interactive Buttons */
+        .bouncy-btn {
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease, box-shadow 0.3s ease;
+        }
+        .bouncy-btn:hover {
+            transform: scale(1.05) translateY(-2px);
+        }
+        .bouncy-btn:active {
+            transform: scale(0.94);
+        }
+        /* Apple-Style Real Liquid Glass Surface */
+        .liquid-glass {
+            position: relative;
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.16) 0%,
+                rgba(255, 255, 255, 0.05) 35%,
+                rgba(255, 255, 255, 0.015) 100%
+            );
+            backdrop-filter: blur(36px) saturate(210%) brightness(1.08);
+            -webkit-backdrop-filter: blur(36px) saturate(210%) brightness(1.08);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-top-color: rgba(255, 255, 255, 0.45);
+            border-left-color: rgba(255, 255, 255, 0.32);
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.55),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.38),
+                inset 0 -1px 2px rgba(0, 0, 0, 0.25);
+        }
+        .liquid-nav {
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.1) 0%,
+                rgba(12, 12, 16, 0.48) 100%
+            );
+            backdrop-filter: blur(32px) saturate(220%) brightness(1.05);
+            -webkit-backdrop-filter: blur(32px) saturate(220%) brightness(1.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow:
+                0 10px 36px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.22),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+        }
+        .liquid-input {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-top-color: rgba(255, 255, 255, 0.35);
+            box-shadow:
+                inset 0 2px 6px rgba(0, 0, 0, 0.28),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+        /* Drifting Ambient Color Blobs */
+        @keyframes driftBlob1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(80px, -60px) scale(1.15); }
+            66% { transform: translate(-50px, 50px) scale(0.92); }
+        }
+        @keyframes driftBlob2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(-90px, 70px) scale(1.1); }
+            66% { transform: translate(60px, -40px) scale(0.95); }
+        }
+        @keyframes driftBlob3 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(70px, 80px) scale(1.18); }
+        }
+        .blob-1 { animation: driftBlob1 18s ease-in-out infinite; }
+        .blob-2 { animation: driftBlob2 22s ease-in-out infinite; }
+        .blob-3 { animation: driftBlob3 26s ease-in-out infinite; }
+        /* Liquid Drop Mobile Menu Animation (GPU-Optimized) */
+        @keyframes liquidDropIn {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, -14px, 0) scale(0.18);
+                border-radius: 9999px;
+            }
+            60% {
+                opacity: 1;
+                transform: translate3d(0, 4px, 0) scale(1.03);
+                border-radius: 1.75rem;
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+                border-radius: 0 0 1.5rem 1.5rem;
+            }
+        }
+        #mobile-menu {
+            transform-origin: calc(100% - 2.25rem) -1rem;
+            will-change: transform, opacity;
+            overflow: hidden;
+        }
+        #mobile-menu.drop-open {
+            animation: liquidDropIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        #mobile-menu-btn {
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
+        }
+        #mobile-menu-btn:active {
+            transform: scale(0.85);
+        }
+    </style>
+</head>
+<body class="bg-t8dark text-gray-100 font-sans antialiased selection:bg-t8gold selection:text-black overflow-x-hidden">
+
+    <!-- ==================== DRIFTING BACKGROUND BLOBS ==================== -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div class="blob-1 absolute -top-24 -left-24 w-96 h-96 sm:w-[34rem] sm:h-[34rem] rounded-full bg-t8gold/25 blur-[130px]"></div>
+        <div class="blob-2 absolute top-1/3 -right-24 w-80 h-80 sm:w-[32rem] sm:h-[32rem] rounded-full bg-t8amber/25 blur-[140px]"></div>
+        <div class="blob-3 absolute -bottom-24 left-1/3 w-96 h-96 sm:w-[36rem] sm:h-[36rem] rounded-full bg-yellow-500/18 blur-[150px]"></div>
+    </div>
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 liquid-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand / Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <svg viewBox="0 0 100 100" class="h-11 w-11 transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_0_12px_rgba(245,184,0,0.4)]" xmlns="http://www.w3.org/2000/svg" aria-label="Team T8Lx Lion Logo">
+                        <defs>
+                            <linearGradient id="t8GoldNav" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FFF7B2"/>
+                                <stop offset="45%" stop-color="#F5B800"/>
+                                <stop offset="100%" stop-color="#B85D00"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Minimalist Geometric Lion Head Profile -->
+                        <path fill="url(#t8GoldNav)" d="M20 68 L14 48 L28 52 L22 30 L38 38 L42 18 L54 32 L68 20 L66 36 L82 32 L78 46 L88 54 L76 62 L64 60 L58 72 L46 66 L36 78 L28 66 Z"/>
+                        <!-- Eye Cutout -->
+                        <path fill="#08080A" d="M58 44 L69 42 L65 49 Z"/>
+                        <!-- Jaw / Snout Accent -->
+                        <path fill="#08080A" d="M68 54 L82 54 L74 59 Z"/>
+                    </svg>
+                    <span class="font-gaming text-2xl font-bold tracking-wider text-white">
+                        TEAM <span class="text-t8gold">T8Lx</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium uppercase tracking-wider">
+                    <a href="#home" class="text-gray-300 hover:text-t8gold transition-colors">Home</a>
+                    <a href="#roster" class="text-gray-300 hover:text-t8gold transition-colors">Roster</a>
+                    <a href="#about" class="text-gray-300 hover:text-t8gold transition-colors">About</a>
+                    <a href="#tryouts" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-t8gold to-t8amber text-black font-bold hover:brightness-110 bouncy-btn shadow-lg shadow-t8gold/20">
+                        Join Us
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-gray-300 hover:text-t8gold hover:bg-white/5 transition-colors">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden liquid-glass border-x-0 border-b-0 rounded-b-3xl px-4 pt-3 pb-5 space-y-2">
+            <a href="#home" class="mobile-link block px-4 py-2.5 rounded-2xl text-gray-200 hover:bg-white/10 hover:text-t8gold font-medium">Home</a>
+            <a href="#roster" class="mobile-link block px-4 py-2.5 rounded-2xl text-gray-200 hover:bg-white/10 hover:text-t8gold font-medium">Roster</a>
+            <a href="#about" class="mobile-link block px-4 py-2.5 rounded-2xl text-gray-200 hover:bg-white/10 hover:text-t8gold font-medium">About</a>
+            <a href="#tryouts" class="mobile-link block px-4 py-2.5 rounded-full bg-gradient-to-r from-t8gold to-t8amber text-black font-bold text-center mt-2 bouncy-btn">Join Us</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden">
+        <!-- Ambient Background Glow -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-t8gold/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Hero Logo Display -->
+            <div class="mb-6 flex justify-center">
+                <div class="relative group animate-float">
+                    <div class="absolute -inset-6 bg-gradient-to-tr from-t8gold/30 via-amber-400/15 to-transparent rounded-full blur-3xl opacity-70 group-hover:opacity-100 transition duration-700"></div>
+                    <svg viewBox="0 0 320 260" class="relative w-64 h-52 sm:w-80 sm:h-64 md:w-[340px] md:h-[275px] mx-auto drop-shadow-[0_18px_36px_rgba(245,184,0,0.3)] transition-transform duration-500 group-hover:scale-[1.03]" xmlns="http://www.w3.org/2000/svg" aria-label="Team T8Lx Lion Emblem">
+                        <defs>
+                            <linearGradient id="t8HeroGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FFF9C4"/>
+                                <stop offset="35%" stop-color="#F5B800"/>
+                                <stop offset="75%" stop-color="#D97706"/>
+                                <stop offset="100%" stop-color="#92400E"/>
+                            </linearGradient>
+                            <linearGradient id="t8HeroDark" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#1C1C24"/>
+                                <stop offset="100%" stop-color="#08080A"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Minimalist Razor-Sharp Lion Profile -->
+                        <g transform="translate(48, 8) scale(2.2)">
+                            <path fill="url(#t8HeroGold)" d="M20 68 L14 48 L28 52 L22 30 L38 38 L42 18 L54 32 L68 20 L66 36 L82 32 L78 46 L88 54 L76 62 L64 60 L58 72 L46 66 L36 78 L28 66 Z"/>
+                            <!-- Inner Mane Facet Highlights -->
+                            <path fill="#08080A" opacity="0.22" d="M38 38 L54 32 L48 54 L28 52 Z"/>
+                            <path fill="#08080A" opacity="0.18" d="M28 66 L46 66 L36 78 Z"/>
+                            <!-- Fierce Eye -->
+                            <path fill="#08080A" d="M58 44 L69 42 L65 49 Z"/>
+                            <!-- Roar / Snout Line -->
+                            <path fill="#08080A" d="M68 54 L82 54 L74 59 Z"/>
+                        </g>
+
+                        <!-- Bold Esports Wordmark -->
+                        <text x="160" y="218" text-anchor="middle" font-family="'Rajdhani', sans-serif" font-weight="700" font-size="52" fill="url(#t8HeroGold)" letter-spacing="4">TEAM T8Lx</text>
+                        <line x1="88" y1="230" x2="232" y2="230" stroke="url(#t8HeroGold)" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                        <text x="160" y="248" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="600" font-size="11" fill="#E5E7EB" letter-spacing="7" opacity="0.85">ESPORTS</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-t8gold/30 text-t8gold text-xs sm:text-sm font-semibold uppercase tracking-widest mb-5">
+                <span class="w-2 h-2 rounded-full bg-t8gold animate-pulse"></span>
+                Competitive Esports Organization
+            </div>
+
+            <h1 class="font-gaming text-5xl sm:text-6xl md:text-7xl font-bold uppercase tracking-tight leading-none mb-6">
+                Fear The <span class="text-transparent bg-clip-text bg-gradient-to-r from-t8gold to-t8amber">Roar</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-gray-400 text-base sm:text-lg mb-10">
+                Built on discipline, precision, and relentless teamwork. Welcome to the official home of <strong class="text-white">Team T8Lx</strong>.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#roster" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-t8gold to-t8amber text-black font-bold uppercase tracking-wider hover:brightness-110 bouncy-btn shadow-lg shadow-t8gold/25">
+                    Meet The Roster
+                </a>
+                <a href="#tryouts" class="w-full sm:w-auto px-8 py-3.5 rounded-full liquid-glass text-white font-semibold uppercase tracking-wider hover:border-t8gold/60 hover:text-t8gold bouncy-btn">
+                    Apply For Tryouts
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== STATS BANNER ==================== -->
+    <section class="liquid-glass border-x-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center reveal">
+                <div>
+                    <div class="font-gaming text-4xl sm:text-5xl font-bold text-t8gold">1</div>
+                    <div class="text-xs sm:text-sm uppercase tracking-wider text-gray-400 mt-1">Tournaments Won</div>
+                </div>
+                <div>
+                    <div class="font-gaming text-4xl sm:text-5xl font-bold text-white">1</div>
+                    <div class="text-xs sm:text-sm uppercase tracking-wider text-gray-400 mt-1">Scrims Dominated</div>
+                </div>
+                <div>
+                    <div class="font-gaming text-4xl sm:text-5xl font-bold text-t8gold">6</div>
+                    <div class="text-xs sm:text-sm uppercase tracking-wider text-gray-400 mt-1">Pro Players</div>
+                </div>
+                <div>
+                    <div class="font-gaming text-4xl sm:text-5xl font-bold text-white">20+</div>
+                    <div class="text-xs sm:text-sm uppercase tracking-wider text-gray-400 mt-1">Community Reach</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ROSTER SECTION ==================== -->
+    <section id="roster" class="py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-t8gold font-semibold uppercase tracking-widest text-sm">The Pride</span>
+                <h2 class="font-gaming text-4xl sm:text-5xl font-bold uppercase mt-2">Active Roster</h2>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base">Six fearless competitors united under the Team T8Lx banner.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                <!-- Player 1: T8LxDEVIL -->
+                <div class="liquid-glass rounded-3xl p-6 hover:border-t8gold/60 card-glow group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-t8gold/15 text-t8gold text-xs font-bold uppercase tracking-wider">IGL / Captain</span>
+                        <span class="text-xs text-gray-500 font-mono">#01</span>
+                    </div>
+                    <h3 class="font-gaming text-3xl font-bold text-white group-hover:text-t8gold transition-colors">T8LxDEVIL</h3>
+                    <p class="text-gray-400 text-sm mt-2">Mastermind shot-caller known for clutch rotations and fearless leadership under pressure.</p>
+                    <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
+                        <span>Role: <strong class="text-white">Entry / IGL</strong></span>
+                    </div>
+                    <a href="https://www.instagram.com/kattar_hindu_deeep?cnvx=cjFoYXZxZjFwbG12" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                       class="mt-4 inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Player 2: T8LxWHITE -->
+                <div class="liquid-glass rounded-3xl p-6 hover:border-t8gold/60 card-glow group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-white/10 text-gray-200 text-xs font-bold uppercase tracking-wider">Fragger</span>
+                        <span class="text-xs text-gray-500 font-mono">#02</span>
+                    </div>
+                    <h3 class="font-gaming text-3xl font-bold text-white group-hover:text-t8gold transition-colors">T8LxWHITE</h3>
+                    <p class="text-gray-400 text-sm mt-2">Laser-focused fragger who secures decisive eliminations and dominates high-pressure gunfights.</p>
+                    <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
+                        <span>Role: <strong class="text-white">Fragger</strong></span>
+                    </div>
+                    <a href="https://www.instagram.com/darkofficer2022?jplx=cmRmYjRjcHFmb293" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                       class="mt-4 inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Player 3: T8LxBLASTER -->
+                <div class="liquid-glass rounded-3xl p-6 hover:border-t8gold/60 card-glow group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-t8gold/15 text-t8gold text-xs font-bold uppercase tracking-wider">Support</span>
+                        <span class="text-xs text-gray-500 font-mono">#03</span>
+                    </div>
+                    <h3 class="font-gaming text-3xl font-bold text-white group-hover:text-t8gold transition-colors">T8LxBLASTER</h3>
+                    <p class="text-gray-400 text-sm mt-2">Reliable support player who anchors the squad with smart utility, cover fire, and clutch revives.</p>
+                    <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
+                        <span>Role: <strong class="text-white">Support</strong></span>
+                    </div>
+                    <a href="https://www.instagram.com/domain_blaster?knvt=NDZ5YWRsZ29ib3gz" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                       class="mt-4 inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Player 4: T8LxSOUL -->
+                <div class="liquid-glass rounded-3xl p-6 hover:border-t8gold/60 card-glow group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-white/10 text-gray-200 text-xs font-bold uppercase tracking-wider">Assaulter</span>
+                        <span class="text-xs text-gray-500 font-mono">#04</span>
+                    </div>
+                    <h3 class="font-gaming text-3xl font-bold text-white group-hover:text-t8gold transition-colors">T8LxSOUL</h3>
+                    <p class="text-gray-400 text-sm mt-2">Relentless assaulter who breaks through enemy lines and dominates close-quarters engagements.</p>
+                    <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
+                        <span>Role: <strong class="text-white">Assaulter</strong></span>
+                    </div>
+                    <a href="https://www.instagram.com/otaku_souln?fqnt=MWRvZGFjOG56bjNkdA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                       class="mt-4 inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Player 5: T8LxGOD -->
+                <div class="liquid-glass rounded-3xl p-6 hover:border-t8gold/60 card-glow group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-t8gold/15 text-t8gold text-xs font-bold uppercase tracking-wider">Sniper</span>
+                        <span class="text-xs text-gray-500 font-mono">#05</span>
+                    </div>
+                    <h3 class="font-gaming text-3xl font-bold text-white group-hover:text-t8gold transition-colors">T8LxGOD</h3>
+                    <p class="text-gray-400 text-sm mt-2">Unmatched long-range precision capable of turning the tide with a single decisive shot.</p>
+                    <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
+                        <span>Role: <strong class="text-white">Sniper</strong></span>
+                    </div>
+                    <a href="https://www.instagram.com/pritidhar_official?bqrl=cTZyeDQxNmFscWpp" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                       class="mt-4 inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Player 6: T8LxGAMER -->
+                <div class="liquid-glass rounded-3xl p-6 hover:border-t8gold/60 card-glow group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-white/10 text-gray-200 text-xs font-bold uppercase tracking-wider">All-Rounder</span>
+                        <span class="text-xs text-gray-500 font-mono">#06</span>
+                    </div>
+                    <h3 class="font-gaming text-3xl font-bold text-white group-hover:text-t8gold transition-colors">T8LxGAMER</h3>
+                    <p class="text-gray-400 text-sm mt-2">Versatile competitor able to flex into any role and keep the team ahead of the meta.</p>
+                    <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
+                        <span>Role: <strong class="text-white">All-Rounder</strong></span>
+                    </div>
+                    <a href="https://www.instagram.com/t8lxking?bqrl=dmRteDFnN2hzNGJ3" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                       class="mt-4 inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section id="about" class="py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center reveal">
+            <div class="flex justify-center">
+                <div class="relative p-10 rounded-3xl liquid-glass card-glow">
+                    <svg viewBox="0 0 220 220" class="w-48 h-48 sm:w-56 sm:h-56 mx-auto drop-shadow-[0_12px_28px_rgba(245,184,0,0.3)]" xmlns="http://www.w3.org/2000/svg" aria-label="Team T8Lx Lion Emblem">
+                        <defs>
+                            <linearGradient id="t8AboutGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FFF9C4"/>
+                                <stop offset="45%" stop-color="#F5B800"/>
+                                <stop offset="100%" stop-color="#B45309"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="110" cy="110" r="98" fill="#0B0B0F" stroke="url(#t8AboutGold)" stroke-width="3.5"/>
+                        <g transform="translate(24, 18) scale(1.72)">
+                            <path fill="url(#t8AboutGold)" d="M20 68 L14 48 L28 52 L22 30 L38 38 L42 18 L54 32 L68 20 L66 36 L82 32 L78 46 L88 54 L76 62 L64 60 L58 72 L46 66 L36 78 L28 66 Z"/>
+                            <path fill="#0B0B0F" d="M58 44 L69 42 L65 49 Z"/>
+                            <path fill="#0B0B0F" d="M68 54 L82 54 L74 59 Z"/>
+                        </g>
+                        <text x="110" y="182" text-anchor="middle" font-family="'Rajdhani', sans-serif" font-weight="700" font-size="26" fill="url(#t8AboutGold)" letter-spacing="4">T8Lx</text>
+                    </svg>
+                </div>
+            </div>
+            <div>
+                <span class="text-t8gold font-semibold uppercase tracking-widest text-sm">Our Legacy</span>
+                <h2 class="font-gaming text-4xl sm:text-5xl font-bold uppercase mt-2 mb-6">About Team T8Lx</h2>
+                <p class="text-gray-300 leading-relaxed mb-4">
+                    <strong class="text-white">Team T8Lx</strong> was forged by passionate gamers with one goal: dominate every lobby with strategy, respect, and unmatched synergy. Our lion emblem stands for courage in the face of the toughest opponents.
+                </p>
+                <p class="text-gray-400 leading-relaxed">
+                    Whether it's high-stakes tournaments, daily scrims, or community events, our squad plays with heart and hunts for victory.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== JOIN / TRYOUTS SECTION ==================== -->
+    <section id="tryouts" class="py-20 border-t border-white/10">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center mb-10">
+                <span class="text-t8gold font-semibold uppercase tracking-widest text-sm">Recruiting</span>
+                <h2 class="font-gaming text-4xl sm:text-5xl font-bold uppercase mt-2">Join Team T8Lx</h2>
+                <p class="text-gray-400 mt-2 text-sm">Think you have what it takes to wear the crest? Drop your details below.</p>
+            </div>
+            <form id="tryout-form" action="https://formsubmit.co/bp202763@gmail.com" method="POST" class="liquid-glass rounded-3xl p-6 sm:p-8 space-y-5">
+                <!-- FormSubmit Configuration -->
+                <input type="hidden" name="_subject" value="New Team T8Lx Tryout Application!">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <div>
+                    <label for="ign" class="block text-sm font-medium text-gray-300 mb-1.5">In-Game Name (IGN)</label>
+                    <input id="ign" name="In-Game Name" type="text" required placeholder="e.g. T8LxShadow"
+                           class="w-full px-5 py-3 rounded-full liquid-input text-white placeholder-gray-500 focus:outline-none focus:border-t8gold transition-colors">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="role" class="block text-sm font-medium text-gray-300 mb-1.5">Preferred Role</label>
+                        <select id="role" name="Preferred Role" class="w-full px-5 py-3 rounded-full liquid-input text-white focus:outline-none focus:border-t8gold transition-colors">
+                            <option>Assaulter / Rusher</option>
+                            <option>Sniper</option>
+                            <option>Support</option>
+                            <option>IGL</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="uid" class="block text-sm font-medium text-gray-300 mb-1.5">Game UID / Discord</label>
+                        <input id="uid" name="Game UID / Discord" type="text" required placeholder="Your UID or Tag"
+                               class="w-full px-5 py-3 rounded-full liquid-input text-white placeholder-gray-500 focus:outline-none focus:border-t8gold transition-colors">
+                    </div>
+                </div>
+                <button id="submit-btn" type="submit" class="w-full py-3.5 rounded-full bg-gradient-to-r from-t8gold to-t8amber text-black font-bold uppercase tracking-wider hover:brightness-110 bouncy-btn shadow-lg shadow-t8gold/20 disabled:opacity-60">
+                    Submit Application
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-black border-t border-white/10 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <svg viewBox="0 0 100 100" class="h-10 w-10 drop-shadow-[0_0_10px_rgba(245,184,0,0.35)]" xmlns="http://www.w3.org/2000/svg" aria-label="Team T8Lx">
+                    <defs>
+                        <linearGradient id="t8FootGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFF7B2"/>
+                            <stop offset="100%" stop-color="#B85D00"/>
+                        </linearGradient>
+                    </defs>
+                    <path fill="url(#t8FootGold)" d="M20 68 L14 48 L28 52 L22 30 L38 38 L42 18 L54 32 L68 20 L66 36 L82 32 L78 46 L88 54 L76 62 L64 60 L58 72 L46 66 L36 78 L28 66 Z"/>
+                    <path fill="#08080A" d="M58 44 L69 42 L65 49 Z"/>
+                    <path fill="#08080A" d="M68 54 L82 54 L74 59 Z"/>
+                </svg>
+                <span class="font-gaming text-xl font-bold tracking-wider">TEAM <span class="text-t8gold">T8Lx</span></span>
+            </div>
+            <p class="text-gray-500 text-sm">&copy; 2026 Team T8Lx Esports. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== CONFIRMATION MODAL ==================== -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-md p-4">
+        <div class="liquid-glass rounded-3xl p-6 sm:p-8 max-w-md w-full text-center space-y-5 shadow-2xl border border-t8gold/30">
+            <div class="w-14 h-14 mx-auto rounded-full bg-t8gold/20 flex items-center justify-center text-t8gold">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <h3 class="font-gaming text-2xl sm:text-3xl font-bold uppercase text-white">Application Status</h3>
+            <p id="modal-text" class="text-gray-300 text-sm sm:text-base"></p>
+            <button id="close-modal" type="button" class="w-full py-3 rounded-full bg-gradient-to-r from-t8gold to-t8amber text-black font-bold uppercase tracking-wider hover:brightness-110 bouncy-btn">
+                Got It
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle with Liquid Drop Animation
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                // Restart liquid drop animation
+                mobileMenu.classList.remove('drop-open');
+                void mobileMenu.offsetWidth;
+                mobileMenu.classList.add('drop-open');
+            } else {
+                mobileMenu.classList.remove('drop-open');
+                mobileMenu.classList.add('hidden');
+            }
+        }
+
+        mobileBtn.addEventListener('click', toggleMobileMenu);
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('drop-open');
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Tryout Form & Custom Modal (No alert())
+        const form = document.getElementById('tryout-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const modal = document.getElementById('confirm-modal');
+        const modalText = document.getElementById('modal-text');
+        const closeModal = document.getElementById('close-modal');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const ign = document.getElementById('ign').value.trim();
+            const role = document.getElementById('role').value;
+            const uid = document.getElementById('uid').value.trim();
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+
+            try {
+                const response = await fetch('https://formsubmit.co/ajax/bp202763@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        _subject: `New Team T8Lx Tryout: ${ign}`,
+                        _captcha: 'false',
+                        _template: 'table',
+                        'In-Game Name': ign,
+                        'Preferred Role': role,
+                        'Game UID / Discord': uid
+                    })
+                });
+
+                if (response.ok) {
+                    modalText.textContent = `Thanks, ${ign}! Your tryout application has been sent to Team T8Lx.`;
+                    form.reset();
+                } else {
+                    modalText.textContent = `Sorry, ${ign}. There was a problem sending your application. Please try again later.`;
+                }
+            } catch (error) {
+                modalText.textContent = `Network error. Please check your connection and try again.`;
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Application';
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        });
+
+        // Close Confirmation Modal
+        closeModal.addEventListener('click', () => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        });
+
+        // Smooth Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
