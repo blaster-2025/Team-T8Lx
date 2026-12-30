@@ -194,6 +194,32 @@
         .blob-1 { animation: driftBlob1 24s ease-in-out infinite; will-change: transform; backface-visibility: hidden; }
         .blob-2 { animation: driftBlob2 28s ease-in-out infinite; will-change: transform; backface-visibility: hidden; }
         .blob-3 { animation: driftBlob3 32s ease-in-out infinite; will-change: transform; backface-visibility: hidden; }
+
+        /* AI Generation Shimmer & Scan Animation */
+        @keyframes aiAurora {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        @keyframes aiScanBeam {
+            0% { transform: translateY(-100%); opacity: 0; }
+            20%, 80% { opacity: 1; }
+            100% { transform: translateY(320%); opacity: 0; }
+        }
+        @keyframes aiSparkleFloat {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0.4; }
+            50% { transform: translate3d(0, -10px, 0) scale(1.15); opacity: 1; }
+        }
+        .ai-gen-canvas {
+            background: linear-gradient(125deg, rgba(245, 184, 0, 0.12), rgba(255, 140, 0, 0.05), rgba(255, 255, 255, 0.08), rgba(245, 184, 0, 0.14));
+            background-size: 300% 300%;
+            animation: aiAurora 4.5s ease-in-out infinite;
+        }
+        .ai-scan-beam {
+            animation: aiScanBeam 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+        .ai-sparkle-1 { animation: aiSparkleFloat 2.6s ease-in-out infinite; }
+        .ai-sparkle-2 { animation: aiSparkleFloat 3.1s ease-in-out 0.6s infinite; }
+        .ai-sparkle-3 { animation: aiSparkleFloat 2.3s ease-in-out 1.1s infinite; }
         #mobile-menu-btn {
             transition: transform 0.42s var(--ease-smooth), background-color 0.32s var(--ease-smooth);
         }
@@ -243,7 +269,8 @@
             overflow: hidden;
         }
         /* Community Page Expand / Contract Animation (Pure GPU) */
-        #community {
+        #community,
+        #ai-studio {
             transform-origin: center center;
             opacity: 0;
             transform: translate3d(0, 24px, 0) scale(0.9);
@@ -253,11 +280,13 @@
             will-change: transform, opacity;
             backface-visibility: hidden;
         }
-        #community.is-open {
+        #community.is-open,
+        #ai-studio.is-open {
             opacity: 1;
             transform: translate3d(0, 0, 0) scale(1);
         }
-        #community .community-card {
+        #community .community-card,
+        #ai-studio .ai-card {
             transform: translate3d(0, 10px, 0) scale(0.95);
             opacity: 0;
             transition:
@@ -265,7 +294,8 @@
                 opacity 0.38s var(--ease-smooth) 0.05s;
             will-change: transform, opacity;
         }
-        #community.is-open .community-card {
+        #community.is-open .community-card,
+        #ai-studio.is-open .ai-card {
             transform: translate3d(0, 0, 0) scale(1);
             opacity: 1;
         }
@@ -288,6 +318,7 @@
         #navbar.menu-expanded .mobile-link:nth-child(3) { transition-delay: 0.18s; }
         #navbar.menu-expanded .mobile-link:nth-child(4) { transition-delay: 0.22s; }
         #navbar.menu-expanded .mobile-link:nth-child(5) { transition-delay: 0.26s; }
+        #navbar.menu-expanded .mobile-link:nth-child(6) { transition-delay: 0.3s; }
         #mobile-menu-backdrop {
             opacity: 0;
             visibility: hidden;
@@ -436,6 +467,10 @@
                     <a href="#home" class="text-gray-300 hover:text-t8gold transition-colors">Home</a>
                     <a href="#roster" class="text-gray-300 hover:text-t8gold transition-colors">Roster</a>
                     <a href="#community" class="text-gray-300 hover:text-t8gold transition-colors">Community</a>
+                    <a href="#ai-studio" class="text-gray-300 hover:text-t8gold transition-colors flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-t8gold animate-pulse"></span>
+                        AI
+                    </a>
                     <a href="#about" class="text-gray-300 hover:text-t8gold transition-colors">About</a>
                     <a href="#tryouts" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-t8gold to-t8amber text-black font-bold hover:brightness-110 bouncy-btn shadow-lg shadow-t8gold/20">
                         Apply for Team T8Lx
@@ -470,6 +505,10 @@
                         <a href="#community" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold hover:bg-white/10">
                             <svg class="w-4 h-4 text-t8gold/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
                             Community
+                        </a>
+                        <a href="#ai-studio" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold hover:bg-white/10">
+                            <svg class="w-4 h-4 text-t8gold/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/></svg>
+                            AI Studio
                         </a>
                         <a href="#about" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold hover:bg-white/10">
                             <svg class="w-4 h-4 text-t8gold/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -878,6 +917,149 @@
         </div>
     </section>
 
+    <!-- ==================== AI IMAGE STUDIO PAGE ==================== -->
+    <section id="ai-studio" class="hidden pt-28 pb-20 sm:pt-36 sm:pb-28 min-h-[75vh]">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <button id="ai-back-to-home-btn" type="button" class="mb-8 inline-flex items-center gap-2 px-5 py-2 rounded-full liquid-glass text-sm font-semibold text-gray-200 hover:text-t8gold bouncy-btn">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                Back to Home
+            </button>
+
+            <div class="ai-card liquid-glass rounded-3xl p-6 sm:p-10 space-y-6">
+                <!-- Header -->
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-t8gold/30 text-t8gold text-xs font-semibold uppercase tracking-widest mb-4">
+                        <span class="w-2 h-2 rounded-full bg-t8gold animate-pulse"></span>
+                        Powered by BLASTER AI
+                    </span>
+                    <h2 class="font-gaming text-4xl sm:text-5xl font-bold uppercase text-white">
+                        T8Lx <span class="text-transparent bg-clip-text bg-gradient-to-r from-t8gold to-t8amber">AI Studio</span>
+                    </h2>
+                    <p class="text-gray-400 mt-3 text-sm sm:text-base">
+                        Generate custom esports avatars, wallpapers, or <strong class="text-white">upload an image</strong> to edit and restyle it with AI.
+                    </p>
+                </div>
+
+                <!-- Prompt Form -->
+                <form id="ai-generate-form" class="space-y-4">
+                    <!-- Upload Reference / Edit Image -->
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="block text-xs font-semibold uppercase tracking-wider text-gray-300">Reference Image <span class="text-gray-500 font-normal normal-case">(Optional — upload to edit)</span></span>
+                            <button type="button" id="ai-clear-upload-btn" class="hidden text-xs font-semibold text-red-300 hover:text-red-200 transition-colors">
+                                Remove Image
+                            </button>
+                        </div>
+
+                        <label for="ai-image-upload" id="ai-upload-dropzone"
+                            class="flex items-center justify-center gap-3 w-full px-5 py-4 rounded-2xl border border-dashed border-white/25 hover:border-t8gold/60 bg-white/5 hover:bg-white/[0.08] cursor-pointer transition-colors text-center">
+                            <svg class="w-5 h-5 text-t8gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                            <span class="text-xs sm:text-sm text-gray-300">
+                                <strong class="text-t8gold">Tap to upload</strong> an image to edit with AI (PNG, JPG, WEBP)
+                            </span>
+                        </label>
+                        <input id="ai-image-upload" type="file" accept="image/*" class="hidden">
+
+                        <!-- Uploaded Image Preview -->
+                        <div id="ai-upload-preview-wrap" class="hidden items-center gap-4 p-3 rounded-2xl liquid-input">
+                            <img id="ai-upload-preview" src="" alt="Uploaded preview" class="w-16 h-16 rounded-xl object-cover border border-white/15 shrink-0">
+                            <div class="min-w-0 flex-1">
+                                <p id="ai-upload-filename" class="text-xs font-semibold text-white truncate"></p>
+                                <p class="text-[11px] text-t8gold mt-0.5">Edit Mode Active — describe the changes you want below.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="ai-prompt" class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">Your Prompt</label>
+                        <textarea id="ai-prompt" rows="3" required
+                            placeholder="write a prompt"
+                            class="w-full px-5 py-3.5 rounded-2xl liquid-input text-white placeholder-gray-500 focus:outline-none focus:border-t8gold transition-colors resize-none text-sm sm:text-base"></textarea>
+                    </div>
+
+                    <!-- Controls Row -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                        <div class="flex items-center gap-2 sm:w-52">
+                            <label for="ai-aspect" class="text-xs font-semibold uppercase tracking-wider text-gray-400 shrink-0">Ratio</label>
+                            <select id="ai-aspect"
+                                class="w-full px-4 py-3 rounded-full liquid-input text-white text-sm focus:outline-none focus:border-t8gold bg-[#121216]">
+                                <option value="1:1">1:1 Square</option>
+                                <option value="3:4" selected>3:4 Portrait</option>
+                                <option value="4:3">4:3 Classic</option>
+                                <option value="16:9">16:9 Wallpaper</option>
+                                <option value="9:16">9:16 Mobile</option>
+                            </select>
+                        </div>
+                        <button id="ai-generate-btn" type="submit"
+                            class="flex-1 py-3.5 px-6 rounded-full bg-gradient-to-r from-t8gold to-t8amber text-black font-bold uppercase tracking-wider text-sm hover:brightness-110 bouncy-btn shadow-lg shadow-t8gold/25 flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+                            </svg>
+                            Generate Image
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Error Banner -->
+                <div id="ai-error" class="hidden p-4 rounded-2xl bg-red-500/15 border border-red-500/35 text-red-200 text-sm text-center"></div>
+
+                <!-- Result Area -->
+                <div id="ai-result-container" class="hidden pt-4 border-t border-white/10 space-y-4">
+                    <!-- Animated AI Generation Canvas -->
+                    <div id="ai-loading" class="hidden py-6 flex flex-col items-center justify-center">
+                        <div class="relative w-full max-w-sm aspect-[3/4] sm:aspect-square rounded-3xl overflow-hidden border border-t8gold/30 ai-gen-canvas shadow-[0_0_50px_rgba(245,184,0,0.12)] flex flex-col items-center justify-center gap-5 p-6">
+                            <!-- Sweeping Light Scan Beam -->
+                            <div class="ai-scan-beam pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent via-t8gold/25 to-transparent"></div>
+
+                            <!-- Floating Gold Sparkles -->
+                            <svg class="ai-sparkle-1 absolute top-8 left-8 w-5 h-5 text-t8gold/80" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+                            <svg class="ai-sparkle-2 absolute top-14 right-10 w-3.5 h-3.5 text-amber-300/80" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+                            <svg class="ai-sparkle-3 absolute bottom-12 left-12 w-4 h-4 text-t8amber/80" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+
+                            <!-- Pulsing Core Icon -->
+                            <div class="relative flex items-center justify-center">
+                                <span class="absolute w-20 h-20 rounded-full bg-t8gold/20 animate-ping"></span>
+                                <div class="relative w-16 h-16 rounded-2xl liquid-glass border border-t8gold/40 flex items-center justify-center text-t8gold shadow-lg shadow-t8gold/20">
+                                    <svg class="w-8 h-8 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Animated Dots & Subtle Label -->
+                            <div class="relative text-center space-y-2">
+                                <p class="font-gaming text-xl font-bold uppercase tracking-widest text-white">BLASTER AI</p>
+                                <div class="flex items-center justify-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-t8gold animate-bounce" style="animation-delay: 0ms;"></span>
+                                    <span class="w-2 h-2 rounded-full bg-t8amber animate-bounce" style="animation-delay: 150ms;"></span>
+                                    <span class="w-2 h-2 rounded-full bg-yellow-300 animate-bounce" style="animation-delay: 300ms;"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Generated Image Preview -->
+                    <div id="ai-image-wrapper" class="hidden space-y-4">
+                        <div class="rounded-2xl overflow-hidden border border-white/15 bg-black/40 flex items-center justify-center">
+                            <img id="ai-output-image" src="" alt="AI Generated Artwork" class="w-full h-auto max-h-[65vh] object-contain">
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+                            <p id="ai-output-caption" class="text-xs text-gray-400 truncate max-w-full sm:max-w-md"></p>
+                            <a id="ai-download-btn" href="#" download="team-t8lx-ai.png"
+                                class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-white/10 hover:bg-t8gold hover:text-black border border-white/20 text-white text-xs font-bold uppercase tracking-wider text-center transition-colors bouncy-btn">
+                                Download PNG
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- ==================== FOOTER ==================== -->
     <footer class="liquid-glass border-x-0 border-b-0 py-10 mt-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -960,157 +1142,136 @@
     </div>
 
     <script>
-        // Morphing Top Bar Mobile Menu
+        // ==================== MOBILE MORPHING MENU ====================
         const navbar = document.getElementById('navbar');
-        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
 
-        function closeMobileMenu() {
-            if (!navbar || !mobileMenuBackdrop) return;
-            navbar.classList.remove('menu-expanded');
-            mobileMenuBackdrop.classList.remove('is-open');
-            if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
-            document.body.classList.remove('overflow-hidden');
+        function setMobileMenu(open) {
+            navbar.classList.toggle('menu-expanded', open);
+            mobileMenuBackdrop.classList.toggle('is-open', open);
+            mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
         }
 
-        function toggleMobileMenu() {
-            if (!navbar || !mobileMenuBackdrop) return;
-            const isOpen = navbar.classList.contains('menu-expanded');
-            if (isOpen) {
-                closeMobileMenu();
-            } else {
-                navbar.classList.add('menu-expanded');
-                mobileMenuBackdrop.classList.add('is-open');
-                if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'true');
-                document.body.classList.add('overflow-hidden');
-            }
-        }
-
-        if (mobileBtn && navbar && mobileMenuBackdrop) {
-            mobileBtn.addEventListener('click', toggleMobileMenu);
-            mobileMenuBackdrop.addEventListener('click', closeMobileMenu);
-
-            navbar.querySelectorAll('.mobile-link').forEach(link => {
-                link.addEventListener('click', closeMobileMenu);
-            });
-
-            window.addEventListener('resize', () => {
-                if (window.innerWidth >= 768) closeMobileMenu();
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                setMobileMenu(!navbar.classList.contains('menu-expanded'));
             });
         }
+        if (mobileMenuBackdrop) {
+            mobileMenuBackdrop.addEventListener('click', () => setMobileMenu(false));
+        }
+        document.querySelectorAll('#navbar .mobile-link').forEach(link => {
+            link.addEventListener('click', () => setMobileMenu(false));
+        });
 
-        // Roster Device Info Centered Liquid Modal
+        // ==================== DEVICE INFO MODAL ====================
         const deviceModal = document.getElementById('device-modal');
         const deviceModalBackdrop = document.getElementById('device-modal-backdrop');
         const deviceModalClose = document.getElementById('device-modal-close');
-        const dmPlayer = document.getElementById('device-modal-player');
-        const dmRole = document.getElementById('device-modal-role');
-        const dmDevice = document.getElementById('device-modal-device');
-        const dmProcessor = document.getElementById('device-modal-processor');
-        const dmFps = document.getElementById('device-modal-fps');
+        const deviceModalPlayer = document.getElementById('device-modal-player');
+        const deviceModalRole = document.getElementById('device-modal-role');
+        const deviceModalDevice = document.getElementById('device-modal-device');
+        const deviceModalProcessor = document.getElementById('device-modal-processor');
+        const deviceModalFps = document.getElementById('device-modal-fps');
+
+        function openDeviceModal(btn) {
+            const rect = btn.getBoundingClientRect();
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top + rect.height / 2;
+            deviceModal.style.setProperty('--device-origin-dx', `${originX - window.innerWidth / 2}px`);
+            deviceModal.style.setProperty('--device-origin-dy', `${originY - window.innerHeight / 2}px`);
+
+            deviceModalPlayer.textContent = btn.dataset.player || '';
+            deviceModalRole.textContent = btn.dataset.role || '';
+            deviceModalDevice.textContent = btn.dataset.device || '';
+            deviceModalProcessor.textContent = btn.dataset.processor || '';
+            deviceModalFps.textContent = btn.dataset.fps || '';
+
+            deviceModalBackdrop.classList.add('is-open');
+            deviceModal.classList.add('is-open');
+        }
 
         function closeDeviceModal() {
-            if (!deviceModal || !deviceModalBackdrop) return;
             deviceModal.classList.remove('is-open');
             deviceModalBackdrop.classList.remove('is-open');
-            document.body.classList.remove('overflow-hidden');
         }
 
-        if (deviceModal && deviceModalBackdrop && deviceModalClose) {
-            document.querySelectorAll('.device-toggle-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    dmPlayer.textContent = btn.dataset.player || '';
-                    dmRole.textContent = btn.dataset.role || '';
-                    dmDevice.textContent = btn.dataset.device || '';
-                    dmProcessor.textContent = btn.dataset.processor || '—';
-                    dmFps.textContent = btn.dataset.fps || '—';
+        document.querySelectorAll('.device-toggle-btn').forEach(btn => {
+            btn.addEventListener('click', () => openDeviceModal(btn));
+        });
+        if (deviceModalClose) deviceModalClose.addEventListener('click', closeDeviceModal);
+        if (deviceModalBackdrop) deviceModalBackdrop.addEventListener('click', closeDeviceModal);
 
-                    const rect = btn.getBoundingClientRect();
-                    const dx = (rect.left + rect.width / 2) - window.innerWidth / 2;
-                    const dy = (rect.top + rect.height / 2) - window.innerHeight / 2;
-
-                    deviceModal.style.transition = 'none';
-                    deviceModal.style.setProperty('--device-origin-dx', `${dx}px`);
-                    deviceModal.style.setProperty('--device-origin-dy', `${dy}px`);
-                    deviceModal.classList.remove('is-open');
-
-                    requestAnimationFrame(() => {
-                        requestAnimationFrame(() => {
-                            deviceModal.style.transition = '';
-                            deviceModal.classList.add('is-open');
-                            deviceModalBackdrop.classList.add('is-open');
-                            document.body.classList.add('overflow-hidden');
-                        });
-                    });
-                });
-            });
-
-            deviceModalClose.addEventListener('click', closeDeviceModal);
-            deviceModalBackdrop.addEventListener('click', closeDeviceModal);
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') {
-                    closeDeviceModal();
-                    closeMobileMenu();
-                }
-            });
-        }
-
-        // Tryout Form & Custom Modal (Hidden iframe POST avoids CORS network errors)
-        const form = document.getElementById('tryout-form');
-        const modal = document.getElementById('confirm-modal');
+        // ==================== TRYOUT FORM & CONFIRMATION MODAL ====================
+        const tryoutForm = document.getElementById('tryout-form');
+        const confirmModal = document.getElementById('confirm-modal');
         const modalText = document.getElementById('modal-text');
-        const closeModal = document.getElementById('close-modal');
+        const closeModalBtn = document.getElementById('close-modal');
 
-        form.addEventListener('submit', () => {
-            const ign = document.getElementById('ign').value.trim();
+        if (tryoutForm) {
+            tryoutForm.addEventListener('submit', () => {
+                const ign = document.getElementById('ign').value.trim();
+                modalText.textContent = `Thanks, ${ign || 'player'}! Your tryout application has been sent to Team T8Lx (bp202763@gmail.com).`;
+                confirmModal.classList.remove('hidden');
+                confirmModal.classList.add('flex');
+                setTimeout(() => tryoutForm.reset(), 300);
+            });
+        }
+        if (closeModalBtn) {
+            closeModalBtn.addEventListener('click', () => {
+                confirmModal.classList.add('hidden');
+                confirmModal.classList.remove('flex');
+            });
+        }
 
-            modalText.textContent = `Thanks, ${ign}! Your tryout application has been submitted to Team T8Lx.`;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-
-            setTimeout(() => {
-                form.reset();
-            }, 150);
-        });
-
-        closeModal.addEventListener('click', () => {
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        });
-
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-        });
-
-        // Navigation between Home & Community Page
+        // Navigation between Home, Community & AI Studio Pages
         const homeView = document.getElementById('home-view');
         const communityView = document.getElementById('community');
+        const aiStudioView = document.getElementById('ai-studio');
         const backToHomeBtn = document.getElementById('back-to-home-btn');
-        let communityTransitionTimer = null;
+        const aiBackToHomeBtn = document.getElementById('ai-back-to-home-btn');
+        let viewTransitionTimer = null;
 
-        function showCommunityPage(e) {
-            if (e) e.preventDefault();
-            clearTimeout(communityTransitionTimer);
+        function openSubPage(targetView) {
+            clearTimeout(viewTransitionTimer);
             homeView.classList.add('hidden');
-            communityView.classList.remove('hidden');
+            [communityView, aiStudioView].forEach(view => {
+                if (view && view !== targetView) {
+                    view.classList.remove('is-open');
+                    view.classList.add('hidden');
+                }
+            });
+            targetView.classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
             requestAnimationFrame(() => {
                 requestAnimationFrame(() => {
-                    communityView.classList.add('is-open');
+                    targetView.classList.add('is-open');
                 });
             });
         }
 
-        function showHomePage(targetHash) {
-            if (communityView.classList.contains('hidden')) return;
-            clearTimeout(communityTransitionTimer);
-            communityView.classList.remove('is-open');
+        function showCommunityPage(e) {
+            if (e) e.preventDefault();
+            openSubPage(communityView);
+        }
 
-            communityTransitionTimer = setTimeout(() => {
-                communityView.classList.add('hidden');
+        function showAiStudioPage(e) {
+            if (e) e.preventDefault();
+            openSubPage(aiStudioView);
+        }
+
+        function showHomePage(targetHash) {
+            const activeSubView = !communityView.classList.contains('hidden')
+                ? communityView
+                : (!aiStudioView.classList.contains('hidden') ? aiStudioView : null);
+            if (!activeSubView) return;
+
+            clearTimeout(viewTransitionTimer);
+            activeSubView.classList.remove('is-open');
+
+            viewTransitionTimer = setTimeout(() => {
+                activeSubView.classList.add('hidden');
                 homeView.classList.remove('hidden');
                 if (targetHash && targetHash !== '#home') {
                     const targetEl = document.querySelector(targetHash);
@@ -1124,17 +1285,198 @@
         document.querySelectorAll('a[href="#community"]').forEach(link => {
             link.addEventListener('click', showCommunityPage);
         });
+        document.querySelectorAll('a[href="#ai-studio"]').forEach(link => {
+            link.addEventListener('click', showAiStudioPage);
+        });
         document.querySelectorAll('a[href="#home"], a[href="#roster"], a[href="#about"], a[href="#tryouts"]').forEach(link => {
             link.addEventListener('click', (e) => {
-                if (!communityView.classList.contains('hidden')) {
+                if (!communityView.classList.contains('hidden') || !aiStudioView.classList.contains('hidden')) {
                     e.preventDefault();
                     showHomePage(link.getAttribute('href'));
                 }
             });
         });
-        backToHomeBtn.addEventListener('click', () => {
-            showHomePage('#home');
-        });
+        backToHomeBtn.addEventListener('click', () => showHomePage('#home'));
+        if (aiBackToHomeBtn) {
+            aiBackToHomeBtn.addEventListener('click', () => showHomePage('#home'));
+        }
+
+        // ==================== AI IMAGE GENERATOR (GEMINI 3.1 FLASH IMAGE) ====================
+        const aiForm = document.getElementById('ai-generate-form');
+        const aiPromptInput = document.getElementById('ai-prompt');
+        const aiAspectSelect = document.getElementById('ai-aspect');
+        const aiGenerateBtn = document.getElementById('ai-generate-btn');
+        const aiError = document.getElementById('ai-error');
+        const aiResultContainer = document.getElementById('ai-result-container');
+        const aiLoading = document.getElementById('ai-loading');
+        const aiImageWrapper = document.getElementById('ai-image-wrapper');
+        const aiOutputImage = document.getElementById('ai-output-image');
+        const aiOutputCaption = document.getElementById('ai-output-caption');
+        const aiDownloadBtn = document.getElementById('ai-download-btn');
+
+        // Upload & Edit Mode Elements
+        const aiImageUpload = document.getElementById('ai-image-upload');
+        const aiUploadDropzone = document.getElementById('ai-upload-dropzone');
+        const aiUploadPreviewWrap = document.getElementById('ai-upload-preview-wrap');
+        const aiUploadPreview = document.getElementById('ai-upload-preview');
+        const aiUploadFilename = document.getElementById('ai-upload-filename');
+        const aiClearUploadBtn = document.getElementById('ai-clear-upload-btn');
+
+        let uploadedBase64Data = null;
+        let uploadedMimeType = null;
+
+        function resetUploadedImage() {
+            uploadedBase64Data = null;
+            uploadedMimeType = null;
+            if (aiImageUpload) aiImageUpload.value = '';
+            if (aiUploadPreview) aiUploadPreview.src = '';
+            if (aiUploadPreviewWrap) {
+                aiUploadPreviewWrap.classList.add('hidden');
+                aiUploadPreviewWrap.classList.remove('flex');
+            }
+            if (aiClearUploadBtn) aiClearUploadBtn.classList.add('hidden');
+            if (aiUploadDropzone) aiUploadDropzone.classList.remove('hidden');
+            if (aiPromptInput) {
+                aiPromptInput.placeholder = 'write a prompt';
+            }
+            if (aiGenerateBtn) {
+                aiGenerateBtn.innerHTML = `
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+                    </svg>
+                    Generate Image
+                `;
+            }
+        }
+
+        if (aiImageUpload) {
+            aiImageUpload.addEventListener('change', (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                if (!file.type.startsWith('image/')) {
+                    aiError.textContent = 'Please upload a valid image file (PNG, JPG, or WEBP).';
+                    aiError.classList.remove('hidden');
+                    return;
+                }
+                aiError.classList.add('hidden');
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const dataUrl = reader.result;
+                    if (typeof dataUrl === 'string') {
+                        uploadedMimeType = file.type || 'image/png';
+                        uploadedBase64Data = dataUrl.split(',')[1] || null;
+                        aiUploadPreview.src = dataUrl;
+                        aiUploadFilename.textContent = file.name;
+                        aiUploadPreviewWrap.classList.remove('hidden');
+                        aiUploadPreviewWrap.classList.add('flex');
+                        aiClearUploadBtn.classList.remove('hidden');
+                        aiUploadDropzone.classList.add('hidden');
+                        aiPromptInput.placeholder = 'write a prompt';
+                        aiGenerateBtn.innerHTML = `
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                            </svg>
+                            Apply AI Edits
+                        `;
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        if (aiClearUploadBtn) {
+            aiClearUploadBtn.addEventListener('click', resetUploadedImage);
+        }
+
+        async function fetchImageWithBackoff(url, payload, maxRetries = 3) {
+            let delay = 1000;
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (response.ok) return response.json();
+                if (response.status !== 429 && response.status < 500) {
+                    const errText = await response.text().catch(() => '');
+                    throw new Error(errText || `Request failed with status ${response.status}`);
+                }
+                if (attempt < maxRetries) {
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                } else {
+                    throw new Error('AI service is temporarily busy. Please try again in a moment.');
+                }
+            }
+        }
+
+        if (aiForm) {
+            aiForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const prompt = aiPromptInput.value.trim();
+                if (!prompt) return;
+
+                const aspectRatio = aiAspectSelect.value || '3:4';
+
+                aiError.classList.add('hidden');
+                aiResultContainer.classList.remove('hidden');
+                aiLoading.classList.remove('hidden');
+                aiImageWrapper.classList.add('hidden');
+                aiGenerateBtn.disabled = true;
+                aiGenerateBtn.classList.add('opacity-70', 'cursor-not-allowed');
+
+                try {
+                    const apiKey = "";
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
+
+                    // Build parts: include uploaded image for image-to-image editing if provided
+                    const userParts = [{ text: prompt }];
+                    if (uploadedBase64Data && uploadedMimeType) {
+                        userParts.push({
+                            inlineData: {
+                                mimeType: uploadedMimeType,
+                                data: uploadedBase64Data
+                            }
+                        });
+                    }
+
+                    const payload = {
+                        contents: [{
+                            role: 'user',
+                            parts: userParts
+                        }],
+                        generationConfig: uploadedBase64Data
+                            ? { responseModalities: ['TEXT', 'IMAGE'], imageConfig: { aspectRatio } }
+                            : { responseModalities: ['IMAGE'], imageConfig: { aspectRatio } }
+                    };
+
+                    const result = await fetchImageWithBackoff(apiUrl, payload);
+                    const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+
+                    if (!part || !part.inlineData?.data) {
+                        throw new Error('No image was returned. Try refining your prompt and generating again.');
+                    }
+
+                    const mimeType = part.inlineData.mimeType || 'image/png';
+                    const imageUrl = `data:${mimeType};base64,${part.inlineData.data}`;
+
+                    aiOutputImage.src = imageUrl;
+                    aiOutputCaption.textContent = prompt;
+                    aiDownloadBtn.href = imageUrl;
+                    aiDownloadBtn.download = `team-t8lx-ai-${Date.now()}.png`;
+
+                    aiLoading.classList.add('hidden');
+                    aiImageWrapper.classList.remove('hidden');
+                } catch (err) {
+                    aiLoading.classList.add('hidden');
+                    aiResultContainer.classList.add('hidden');
+                    aiError.textContent = err?.message || 'Something went wrong while generating the image.';
+                    aiError.classList.remove('hidden');
+                } finally {
+                    aiGenerateBtn.disabled = false;
+                    aiGenerateBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+                }
+            });
+        }
 
         // Smooth Scroll Reveal Animation
         const revealElements = document.querySelectorAll('.reveal');
