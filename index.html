@@ -9,7 +9,7 @@
     <!-- Google Fonts: Rajdhani (Gaming Display) & Inter (Clean Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
     <!-- Tailwind Custom Configuration -->
     <script>
         tailwind.config = {
@@ -47,6 +47,39 @@
             animation: floatSlow 6s ease-in-out infinite;
             will-change: transform;
             backface-visibility: hidden;
+        }
+        /* Thunder Logo Electric Animations */
+        @keyframes thunderPulse {
+            0%, 100% { filter: drop-shadow(0 0 8px rgba(245, 184, 0, 0.45)); }
+            18% { filter: drop-shadow(0 0 18px rgba(255, 247, 178, 0.95)); }
+            22% { filter: drop-shadow(0 0 6px rgba(245, 184, 0, 0.35)); }
+            28% { filter: drop-shadow(0 0 22px rgba(255, 215, 0, 1)); }
+            45% { filter: drop-shadow(0 0 10px rgba(245, 184, 0, 0.5)); }
+        }
+        @keyframes sparkFlicker {
+            0%, 100% { opacity: 0.15; }
+            12%, 18% { opacity: 1; }
+            20% { opacity: 0.2; }
+            24%, 30% { opacity: 0.95; }
+            50% { opacity: 0.1; }
+        }
+        @keyframes ringSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .thunder-logo {
+            animation: thunderPulse 3.2s ease-in-out infinite;
+            will-change: filter;
+        }
+        .thunder-spark-a {
+            animation: sparkFlicker 2.4s steps(1, end) infinite;
+        }
+        .thunder-spark-b {
+            animation: sparkFlicker 2.9s steps(1, end) 0.7s infinite;
+        }
+        .thunder-ring {
+            transform-origin: center;
+            animation: ringSpin 16s linear infinite;
         }
         /* Scroll Reveal Animation */
         .reveal {
@@ -227,10 +260,6 @@
             55% { opacity: 1; transform: scale(1.06) translate3d(0, 0, 0); }
             100% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
         }
-        @keyframes blasterProgress {
-            0% { transform: scaleX(0); }
-            100% { transform: scaleX(1); }
-        }
         @keyframes blasterShimmer {
             0% { transform: translateX(-100%); }
             100% { transform: translateX(220%); }
@@ -269,6 +298,7 @@
         #ai-intro-overlay.is-active .blaster-seg:nth-child(8) { animation-delay: 0.64s; }
         #ai-intro-overlay.is-active .blaster-seg:nth-child(9) { animation-delay: 0.72s; }
         #ai-intro-overlay.is-active .blaster-seg:nth-child(10) { animation-delay: 0.80s; }
+
         #mobile-menu-btn {
             transition: transform 0.42s var(--ease-smooth), background-color 0.32s var(--ease-smooth);
         }
@@ -317,24 +347,36 @@
         #mobile-menu-panel > div {
             overflow: hidden;
         }
-        /* Community Page Expand / Contract Animation (Pure GPU) */
-        #community,
+
+        /* AI Studio Page Expand / Contract Animation (Pure GPU) */
         #ai-studio {
             transform-origin: center center;
             opacity: 0;
-            transform: translate3d(0, 24px, 0) scale(0.9);
+            transform: translate3d(0, 28px, 0) scale(0.94);
+            filter: blur(6px);
             transition:
-                opacity 0.4s var(--ease-smooth),
-                transform 0.48s var(--ease-smooth);
-            will-change: transform, opacity;
+                opacity 0.42s var(--ease-smooth),
+                transform 0.5s var(--ease-smooth),
+                filter 0.42s var(--ease-smooth);
+            will-change: transform, opacity, filter;
             backface-visibility: hidden;
         }
-        #community.is-open,
         #ai-studio.is-open {
             opacity: 1;
             transform: translate3d(0, 0, 0) scale(1);
+            filter: blur(0);
         }
-        #community .community-card,
+        #home-view {
+            transform-origin: center top;
+            transition:
+                opacity 0.48s var(--ease-smooth),
+                transform 0.54s var(--ease-smooth);
+            will-change: transform, opacity;
+        }
+        #home-view.is-entering {
+            opacity: 0;
+            transform: translate3d(0, 18px, 0) scale(0.985);
+        }
         #ai-studio .ai-card {
             transform: translate3d(0, 10px, 0) scale(0.95);
             opacity: 0;
@@ -343,11 +385,11 @@
                 opacity 0.38s var(--ease-smooth) 0.05s;
             will-change: transform, opacity;
         }
-        #community.is-open .community-card,
         #ai-studio.is-open .ai-card {
             transform: translate3d(0, 0, 0) scale(1);
             opacity: 1;
         }
+
         /* Staggered silky entrance for menu links inside navbar */
         #navbar .mobile-link {
             opacity: 0;
@@ -367,7 +409,6 @@
         #navbar.menu-expanded .mobile-link:nth-child(3) { transition-delay: 0.18s; }
         #navbar.menu-expanded .mobile-link:nth-child(4) { transition-delay: 0.22s; }
         #navbar.menu-expanded .mobile-link:nth-child(5) { transition-delay: 0.26s; }
-        #navbar.menu-expanded .mobile-link:nth-child(6) { transition-delay: 0.3s; }
         #mobile-menu-backdrop {
             opacity: 0;
             visibility: hidden;
@@ -473,20 +514,23 @@
             <div class="flex items-center justify-between h-16 sm:h-[4.25rem]">
                 <!-- Brand / Logo -->
                 <a href="#home" class="flex items-center gap-3 group">
-                    <svg viewBox="0 0 100 100" class="h-11 w-11 transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_0_12px_rgba(245,184,0,0.4)]" xmlns="http://www.w3.org/2000/svg" aria-label="Team T8Lx Lion Logo">
+                    <svg viewBox="0 0 100 100" class="h-11 w-11 transition-transform duration-300 group-hover:scale-110 drop-shadow-[0_0_8px_rgba(245,184,0,0.45)]" xmlns="http://www.w3.org/2000/svg" aria-label="Team T8Lx Thunder Logo">
                         <defs>
                             <linearGradient id="t8GoldNav" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#FFF7B2"/>
-                                <stop offset="45%" stop-color="#F5B800"/>
-                                <stop offset="100%" stop-color="#B85D00"/>
+                                <stop offset="0%" stop-color="#FFFDE7"/>
+                                <stop offset="40%" stop-color="#F5B800"/>
+                                <stop offset="100%" stop-color="#FF6D00"/>
                             </linearGradient>
                         </defs>
-                        <!-- Minimalist Geometric Lion Head Profile -->
-                        <path fill="url(#t8GoldNav)" d="M20 68 L14 48 L28 52 L22 30 L38 38 L42 18 L54 32 L68 20 L66 36 L82 32 L78 46 L88 54 L76 62 L64 60 L58 72 L46 66 L36 78 L28 66 Z"/>
-                        <!-- Eye Cutout -->
-                        <path fill="#08080A" d="M58 44 L69 42 L65 49 Z"/>
-                        <!-- Jaw / Snout Accent -->
-                        <path fill="#08080A" d="M68 54 L82 54 L74 59 Z"/>
+                        <!-- Slanted Diamond Core Frame -->
+                        <polygon points="50,4 94,50 50,96 6,50" fill="#0B0B0F" stroke="url(#t8GoldNav)" stroke-width="3.5" stroke-linejoin="round"/>
+                        <polygon points="50,14 84,50 50,86 16,50" fill="none" stroke="#FFF9C4" stroke-width="1" opacity="0.35"/>
+                        <!-- Shatter Sparks -->
+                        <polyline points="22,30 34,36 28,44" fill="none" stroke="#FFFDE7" stroke-width="2.2" stroke-linecap="round"/>
+                        <polyline points="78,70 66,64 72,56" fill="none" stroke="#FFFDE7" stroke-width="2.2" stroke-linecap="round"/>
+                        <!-- Twin-Slice Asymmetric Thunder Bolt -->
+                        <polygon fill="url(#t8GoldNav)" points="58,12 28,54 49,52 40,88 72,42 51,44"/>
+                        <polygon fill="#FFFDE7" opacity="0.65" points="56,18 36,48 49,47 45,70 59,43 50,44"/>
                     </svg>
                     <span class="font-gaming text-2xl font-bold tracking-wider text-white">
                         TEAM <span class="text-t8gold">T8Lx</span>
@@ -497,10 +541,10 @@
                 <nav class="hidden md:flex items-center gap-8 text-sm font-medium uppercase tracking-wider">
                     <a href="#home" class="text-gray-300 hover:text-t8gold transition-colors">Home</a>
                     <a href="#roster" class="text-gray-300 hover:text-t8gold transition-colors">Roster</a>
-                    <a href="#community" class="text-gray-300 hover:text-t8gold transition-colors">Community</a>
                     <a href="#ai-studio" class="text-gray-300 hover:text-t8gold transition-colors flex items-center gap-1.5">
                         <span class="w-1.5 h-1.5 rounded-full bg-t8gold animate-pulse"></span>
                         AI
+                        <span class="px-1.5 py-0.5 rounded bg-t8gold/20 border border-t8gold/40 text-t8gold text-[9px] font-bold tracking-widest leading-none">BETA</span>
                     </a>
                     <a href="#about" class="text-gray-300 hover:text-t8gold transition-colors">About</a>
                     <a href="#tryouts" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-t8gold to-t8amber text-black font-bold hover:brightness-110 bouncy-btn shadow-lg shadow-t8gold/20">
@@ -533,13 +577,10 @@
                             <svg class="w-4 h-4 text-t8gold/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                             Roster
                         </a>
-                        <a href="#community" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold hover:bg-white/10">
-                            <svg class="w-4 h-4 text-t8gold/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
-                            Community
-                        </a>
                         <a href="#ai-studio" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold hover:bg-white/10">
                             <svg class="w-4 h-4 text-t8gold/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/></svg>
                             AI Studio
+                            <span class="ml-auto px-2 py-0.5 rounded bg-t8gold/20 border border-t8gold/40 text-t8gold text-[9px] font-bold tracking-widest leading-none">BETA</span>
                         </a>
                         <a href="#about" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold hover:bg-white/10">
                             <svg class="w-4 h-4 text-t8gold/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -553,310 +594,312 @@
     </header>
 
     <div id="home-view">
-    <!-- ==================== HERO SECTION ==================== -->
-    <section id="home" class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden">
-        <!-- Ambient Background Glow -->
-        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-t8gold/15 rounded-full blur-[120px] pointer-events-none"></div>
+        <!-- ==================== HERO SECTION ==================== -->
+        <section id="home" class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden">
+            <!-- Ambient Background Glow -->
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-t8gold/15 rounded-full blur-[120px] pointer-events-none"></div>
 
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <!-- Hero Logo Display -->
-            <div class="mb-6 flex justify-center">
-                <div class="relative group animate-float">
-                    <div class="absolute -inset-6 bg-gradient-to-tr from-t8gold/30 via-amber-400/15 to-transparent rounded-full blur-3xl opacity-70 group-hover:opacity-100 transition duration-700"></div>
-                    <svg viewBox="0 0 320 260" class="relative w-64 h-52 sm:w-80 sm:h-64 md:w-[340px] md:h-[275px] mx-auto drop-shadow-[0_18px_36px_rgba(245,184,0,0.3)] transition-transform duration-500 group-hover:scale-[1.03]" xmlns="http://www.w3.org/2000/svg" aria-label="Team T8Lx Lion Emblem">
-                        <defs>
-                            <linearGradient id="t8HeroGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#FFF9C4"/>
-                                <stop offset="35%" stop-color="#F5B800"/>
-                                <stop offset="75%" stop-color="#D97706"/>
-                                <stop offset="100%" stop-color="#92400E"/>
-                            </linearGradient>
-                            <linearGradient id="t8HeroDark" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#1C1C24"/>
-                                <stop offset="100%" stop-color="#08080A"/>
-                            </linearGradient>
-                        </defs>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <!-- Hero Logo Display -->
+                <div class="mb-6 flex justify-center">
+                    <div class="relative group animate-float">
+                        <div class="absolute -inset-6 bg-gradient-to-tr from-t8gold/30 via-amber-400/15 to-transparent rounded-full blur-3xl opacity-70 group-hover:opacity-100 transition duration-700"></div>
+                        <svg viewBox="0 0 360 290" class="relative w-72 h-58 sm:w-80 sm:h-64 md:w-[370px] md:h-[295px] mx-auto thunder-logo transition-transform duration-500 group-hover:scale-[1.04]" xmlns="http://www.w3.org/2000/svg" aria-label="Team T8Lx Thunder Emblem">
+                            <defs>
+                                <linearGradient id="t8HeroGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FFFDE7"/>
+                                    <stop offset="35%" stop-color="#F5B800"/>
+                                    <stop offset="75%" stop-color="#FF8C00"/>
+                                    <stop offset="100%" stop-color="#B45309"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Dual Counter-Rotating Energy Rings -->
+                            <g class="thunder-ring" style="transform-origin: 180px 98px;">
+                                <circle cx="180" cy="98" r="78" fill="none" stroke="url(#t8HeroGold)" stroke-width="1.8" stroke-dasharray="18 14 4 14" opacity="0.55"/>
+                            </g>
+                            <!-- Angular Diamond-Shield Crest -->
+                            <polygon points="180,10 262,98 180,186 98,98" fill="#09090D" stroke="url(#t8HeroGold)" stroke-width="4" stroke-linejoin="round"/>
+                            <polygon points="180,24 248,98 180,172 112,98" fill="none" stroke="#FFF9C4" stroke-width="1.2" opacity="0.3"/>
+                            <!-- Side Speed Wings -->
+                            <polygon fill="url(#t8HeroGold)" opacity="0.85" points="84,98 106,82 106,114"/>
+                            <polygon fill="url(#t8HeroGold)" opacity="0.85" points="276,98 254,82 254,114"/>
+                            <!-- High-Voltage Electric Arcs -->
+                            <polyline class="thunder-spark-a" points="118,66 142,74 130,90 150,98" fill="none" stroke="#FFFDE7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline class="thunder-spark-b" points="242,130 218,122 230,106 210,98" fill="none" stroke="#FFFDE7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Twin-Slice Shatter Thunder Bolt -->
+                            <polygon fill="url(#t8HeroGold)" points="194,26 136,104 177,101 160,170 226,86 183,89"/>
+                            <polygon fill="#FFFDE7" opacity="0.7" points="191,36 151,94 176,92 168,136 198,88 179,89"/>
+                            <!-- Center Slash Cutout for Unique Look -->
+                            <line x1="166" y1="86" x2="194" y2="112" stroke="#09090D" stroke-width="3.5" stroke-linecap="round"/>
+                            <text x="180" y="246" text-anchor="middle" font-family="'Orbitron', sans-serif" font-weight="900" font-size="38" fill="url(#t8HeroGold)" letter-spacing="5">TEAM T8Lx</text>
+                            <line x1="98" y1="260" x2="262" y2="260" stroke="url(#t8HeroGold)" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                            <text x="180" y="278" text-anchor="middle" font-family="'Orbitron', sans-serif" font-weight="700" font-size="11" fill="#E5E7EB" letter-spacing="8" opacity="0.85">ESPORTS</text>
+                        </svg>
+                    </div>
+                </div>
 
-                        <!-- Minimalist Razor-Sharp Lion Profile -->
-                        <g transform="translate(48, 8) scale(2.2)">
-                            <path fill="url(#t8HeroGold)" d="M20 68 L14 48 L28 52 L22 30 L38 38 L42 18 L54 32 L68 20 L66 36 L82 32 L78 46 L88 54 L76 62 L64 60 L58 72 L46 66 L36 78 L28 66 Z"/>
-                            <!-- Inner Mane Facet Highlights -->
-                            <path fill="#08080A" opacity="0.22" d="M38 38 L54 32 L48 54 L28 52 Z"/>
-                            <path fill="#08080A" opacity="0.18" d="M28 66 L46 66 L36 78 Z"/>
-                            <!-- Fierce Eye -->
-                            <path fill="#08080A" d="M58 44 L69 42 L65 49 Z"/>
-                            <!-- Roar / Snout Line -->
-                            <path fill="#08080A" d="M68 54 L82 54 L74 59 Z"/>
-                        </g>
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-t8gold/30 text-t8gold text-xs sm:text-sm font-semibold uppercase tracking-widest mb-5">
+                    <span class="w-2 h-2 rounded-full bg-t8gold animate-pulse"></span>
+                    Competitive Esports Organization
+                </div>
 
-                        <!-- Bold Esports Wordmark -->
-                        <text x="160" y="218" text-anchor="middle" font-family="'Rajdhani', sans-serif" font-weight="700" font-size="52" fill="url(#t8HeroGold)" letter-spacing="4">TEAM T8Lx</text>
-                        <line x1="88" y1="230" x2="232" y2="230" stroke="url(#t8HeroGold)" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
-                        <text x="160" y="248" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="600" font-size="11" fill="#E5E7EB" letter-spacing="7" opacity="0.85">ESPORTS</text>
-                    </svg>
+                <h1 class="font-gaming text-5xl sm:text-6xl md:text-7xl font-bold uppercase tracking-tight leading-none mb-6">
+                    Fear The <span class="text-transparent bg-clip-text bg-gradient-to-r from-t8gold to-t8amber">Roar</span>
+                </h1>
+                <p class="max-w-2xl mx-auto text-gray-400 text-base sm:text-lg mb-10">
+                    Built on discipline, precision, and relentless teamwork. Welcome to the official home of <strong class="text-white">Team T8Lx</strong>.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#roster" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-t8gold to-t8amber text-black font-bold uppercase tracking-wider hover:brightness-110 bouncy-btn shadow-lg shadow-t8gold/25">
+                        Meet The Roster
+                    </a>
+                    <a href="#tryouts" class="w-full sm:w-auto px-8 py-3.5 rounded-full liquid-glass text-white font-semibold uppercase tracking-wider hover:border-t8gold/60 hover:text-t8gold bouncy-btn">
+                        Apply For Tryouts
+                    </a>
                 </div>
             </div>
+        </section>
 
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-t8gold/30 text-t8gold text-xs sm:text-sm font-semibold uppercase tracking-widest mb-5">
-                <span class="w-2 h-2 rounded-full bg-t8gold animate-pulse"></span>
-                Competitive Esports Organization
-            </div>
-
-            <h1 class="font-gaming text-5xl sm:text-6xl md:text-7xl font-bold uppercase tracking-tight leading-none mb-6">
-                Fear The <span class="text-transparent bg-clip-text bg-gradient-to-r from-t8gold to-t8amber">Roar</span>
-            </h1>
-            <p class="max-w-2xl mx-auto text-gray-400 text-base sm:text-lg mb-10">
-                Built on discipline, precision, and relentless teamwork. Welcome to the official home of <strong class="text-white">Team T8Lx</strong>.
-            </p>
-
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#roster" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-t8gold to-t8amber text-black font-bold uppercase tracking-wider hover:brightness-110 bouncy-btn shadow-lg shadow-t8gold/25">
-                    Meet The Roster
-                </a>
-                <a href="#tryouts" class="w-full sm:w-auto px-8 py-3.5 rounded-full liquid-glass text-white font-semibold uppercase tracking-wider hover:border-t8gold/60 hover:text-t8gold bouncy-btn">
-                    Apply For Tryouts
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== STATS BANNER (ROUNDED OUTER BORDER) ==================== -->
-    <section class="px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto liquid-glass rounded-3xl px-4 sm:px-6 lg:px-8 py-12">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center reveal">
-                <div>
-                    <div class="font-gaming text-4xl sm:text-5xl font-bold text-t8gold">1</div>
-                    <div class="text-xs sm:text-sm uppercase tracking-wider text-gray-400 mt-1">Tournaments Won</div>
-                </div>
-                <div>
-                    <div class="font-gaming text-4xl sm:text-5xl font-bold text-white">1</div>
-                    <div class="text-xs sm:text-sm uppercase tracking-wider text-gray-400 mt-1">Scrims Dominated</div>
-                </div>
-                <div>
-                    <div class="font-gaming text-4xl sm:text-5xl font-bold text-t8gold">6</div>
-                    <div class="text-xs sm:text-sm uppercase tracking-wider text-gray-400 mt-1">Pro Players</div>
-                </div>
-                <div>
-                    <div class="font-gaming text-4xl sm:text-5xl font-bold text-white">20+</div>
-                    <div class="text-xs sm:text-sm uppercase tracking-wider text-gray-400 mt-1">Community Reach</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== ROSTER SECTION ==================== -->
-    <section id="roster" class="py-20 sm:py-28">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
-                <span class="text-t8gold font-semibold uppercase tracking-widest text-sm">The Pride</span>
-                <h2 class="font-gaming text-4xl sm:text-5xl font-bold uppercase mt-2">Active Roster</h2>
-                <p class="text-gray-400 mt-3 text-sm sm:text-base">Six fearless competitors united under the Team T8Lx banner.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
-                <!-- Player 1: T8LxDEVIL -->
-                <div class="liquid-glass rounded-3xl p-6 hover:border-t8gold/60 card-glow group">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="px-3 py-1 rounded-full bg-t8gold/15 text-t8gold text-xs font-bold uppercase tracking-wider">IGL / Captain</span>
-                        <span class="text-xs text-gray-500 font-mono">#01</span>
+        <!-- ==================== STATS BANNER ==================== -->
+        <section class="px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto liquid-glass rounded-3xl px-4 sm:px-6 lg:px-8 py-12">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center reveal">
+                    <div>
+                        <div class="font-gaming text-4xl sm:text-5xl font-bold text-t8gold">1</div>
+                        <div class="text-xs sm:text-sm uppercase tracking-wider text-gray-400 mt-1">Tournaments Won</div>
                     </div>
-                    <h3 class="font-gaming text-3xl font-bold text-white group-hover:text-t8gold transition-colors">T8LxDEVIL</h3>
-                    <p class="text-gray-400 text-sm mt-2">Mastermind shot-caller known for clutch rotations and fearless leadership under pressure.</p>
-                    <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
-                        <span>Role: <strong class="text-white">Entry / IGL</strong></span>
+                    <div>
+                        <div class="font-gaming text-4xl sm:text-5xl font-bold text-white">1</div>
+                        <div class="text-xs sm:text-sm uppercase tracking-wider text-gray-400 mt-1">Scrims Dominated</div>
                     </div>
-                    <div class="mt-4 flex items-center gap-2.5">
-                        <button type="button" class="device-toggle-btn flex-1 px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 hover:border-t8gold/50 text-xs font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold flex items-center justify-center gap-2 transition-colors bouncy-btn"
-                            data-player="T8LxDEVIL"
-                            data-role="IGL / Captain"
-                            data-device="PC"
-                            data-processor="RTX 4060 (GPU)"
-                            data-fps="120 FPS">
-                            <svg class="w-4 h-4 text-t8gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                            Device Info
-                        </button>
-                        <a href="https://www.instagram.com/kattar_hindu_deeep?cnvx=cjFoYXZxZjFwbG12" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-                           class="inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                            </svg>
-                        </a>
+                    <div>
+                        <div class="font-gaming text-4xl sm:text-5xl font-bold text-t8gold">6</div>
+                        <div class="text-xs sm:text-sm uppercase tracking-wider text-gray-400 mt-1">Pro Players</div>
                     </div>
-                </div>
-
-                <!-- Player 2: T8LxWHITE -->
-                <div class="liquid-glass rounded-3xl p-6 hover:border-t8gold/60 card-glow group">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="px-3 py-1 rounded-full bg-white/10 text-gray-200 text-xs font-bold uppercase tracking-wider">Fragger</span>
-                        <span class="text-xs text-gray-500 font-mono">#02</span>
-                    </div>
-                    <h3 class="font-gaming text-3xl font-bold text-white group-hover:text-t8gold transition-colors">T8LxWHITE</h3>
-                    <p class="text-gray-400 text-sm mt-2">Laser-focused fragger who secures decisive eliminations and dominates high-pressure gunfights.</p>
-                    <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
-                        <span>Role: <strong class="text-white">Fragger</strong></span>
-                    </div>
-                    <div class="mt-4 flex items-center gap-2.5">
-                        <button type="button" class="device-toggle-btn flex-1 px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 hover:border-t8gold/50 text-xs font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold flex items-center justify-center gap-2 transition-colors bouncy-btn"
-                            data-player="T8LxWHITE"
-                            data-role="Fragger"
-                            data-device="Motorola Edge 60 Fusion"
-                            data-processor="Dimensity 7400"
-                            data-fps="90 FPS">
-                            <svg class="w-4 h-4 text-t8gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                            Device Info
-                        </button>
-                        <a href="https://www.instagram.com/darkofficer2022?jplx=cmRmYjRjcHFmb293" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-                           class="inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Player 3: T8LxBLASTER -->
-                <div class="liquid-glass rounded-3xl p-6 hover:border-t8gold/60 card-glow group">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="px-3 py-1 rounded-full bg-t8gold/15 text-t8gold text-xs font-bold uppercase tracking-wider">Support</span>
-                        <span class="text-xs text-gray-500 font-mono">#03</span>
-                    </div>
-                    <h3 class="font-gaming text-3xl font-bold text-white group-hover:text-t8gold transition-colors">T8LxBLASTER</h3>
-                    <p class="text-gray-400 text-sm mt-2">Reliable support player who anchors the squad with smart utility, cover fire, and clutch revives.</p>
-                    <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
-                        <span>Role: <strong class="text-white">Support</strong></span>
-                    </div>
-                    <div class="mt-4 flex items-center gap-2.5">
-                        <button type="button" class="device-toggle-btn flex-1 px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 hover:border-t8gold/50 text-xs font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold flex items-center justify-center gap-2 transition-colors bouncy-btn"
-                            data-player="T8LxBLASTER"
-                            data-role="Support"
-                            data-device="Poco X7 Pro"
-                            data-processor="Dimensity 8400 Ultra"
-                            data-fps="120 FPS">
-                            <svg class="w-4 h-4 text-t8gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                            Device Info
-                        </button>
-                        <a href="https://www.instagram.com/domain_blaster?knvt=NDZ5YWRsZ29ib3gz" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-                           class="inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Player 4: T8LxSOUL -->
-                <div class="liquid-glass rounded-3xl p-6 hover:border-t8gold/60 card-glow group">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="px-3 py-1 rounded-full bg-white/10 text-gray-200 text-xs font-bold uppercase tracking-wider">Assaulter</span>
-                        <span class="text-xs text-gray-500 font-mono">#04</span>
-                    </div>
-                    <h3 class="font-gaming text-3xl font-bold text-white group-hover:text-t8gold transition-colors">T8LxSOUL</h3>
-                    <p class="text-gray-400 text-sm mt-2">Relentless assaulter who breaks through enemy lines and dominates close-quarters engagements.</p>
-                    <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
-                        <span>Role: <strong class="text-white">Assaulter</strong></span>
-                    </div>
-                    <div class="mt-4 flex items-center gap-2.5">
-                        <button type="button" class="device-toggle-btn flex-1 px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 hover:border-t8gold/50 text-xs font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold flex items-center justify-center gap-2 transition-colors bouncy-btn"
-                            data-player="T8LxSOUL"
-                            data-role="Assaulter"
-                            data-device="Realme Narzo 80 Pro"
-                            data-processor="Dimensity 7400 Turbo"
-                            data-fps="90 FPS">
-                            <svg class="w-4 h-4 text-t8gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                            Device Info
-                        </button>
-                        <a href="https://www.instagram.com/otaku_souln?fqnt=MWRvZGFjOG56bjNkdA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-                           class="inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Player 5: T8LxGOD -->
-                <div class="liquid-glass rounded-3xl p-6 hover:border-t8gold/60 card-glow group">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="px-3 py-1 rounded-full bg-t8gold/15 text-t8gold text-xs font-bold uppercase tracking-wider">Sniper</span>
-                        <span class="text-xs text-gray-500 font-mono">#05</span>
-                    </div>
-                    <h3 class="font-gaming text-3xl font-bold text-white group-hover:text-t8gold transition-colors">T8LxGOD</h3>
-                    <p class="text-gray-400 text-sm mt-2">Precision marksman delivering pinpoint picks and locking down long-range sightlines.</p>
-                    <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
-                        <span>Role: <strong class="text-white">Sniper</strong></span>
-                    </div>
-                    <div class="mt-4 flex items-center gap-2.5">
-                        <button type="button" class="device-toggle-btn flex-1 px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 hover:border-t8gold/50 text-xs font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold flex items-center justify-center gap-2 transition-colors bouncy-btn"
-                            data-player="T8LxGOD"
-                            data-role="Sniper"
-                            data-device="Vivo Y33T"
-                            data-processor="Snapdragon 680"
-                            data-fps="60 FPS">
-                            <svg class="w-4 h-4 text-t8gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                            Device Info
-                        </button>
-                        <a href="https://www.instagram.com/pritidhar_official?bqrl=cTZyeDQxNmFscWpp" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-                           class="inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Player 6: T8LxGAMER -->
-                <div class="liquid-glass rounded-3xl p-6 hover:border-t8gold/60 card-glow group">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="px-3 py-1 rounded-full bg-white/10 text-gray-200 text-xs font-bold uppercase tracking-wider">All-Rounder</span>
-                        <span class="text-xs text-gray-500 font-mono">#06</span>
-                    </div>
-                    <h3 class="font-gaming text-3xl font-bold text-white group-hover:text-t8gold transition-colors">T8LxGAMER</h3>
-                    <p class="text-gray-400 text-sm mt-2">Versatile competitor ready to adapt to any role and turn the tide in critical moments.</p>
-                    <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
-                        <span>Role: <strong class="text-white">All-Rounder</strong></span>
-                    </div>
-                    <div class="mt-4 flex items-center gap-2.5">
-                        <button type="button" class="device-toggle-btn flex-1 px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 hover:border-t8gold/50 text-xs font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold flex items-center justify-center gap-2 transition-colors bouncy-btn"
-                            data-player="T8LxGAMER"
-                            data-role="All-Rounder"
-                            data-device="iQOO 15R"
-                            data-processor="Snapdragon 8 Gen 5"
-                            data-fps="120 FPS (144 FPS w/ Q2 chip)">
-                            <svg class="w-4 h-4 text-t8gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                            Device Info
-                        </button>
-                        <a href="https://www.instagram.com/t8lxking?bqrl=dmRteDFnN2hzNGJ3" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-                           class="inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                            </svg>
-                        </a>
+                    <div>
+                        <div class="font-gaming text-4xl sm:text-5xl font-bold text-white">20+</div>
+                        <div class="text-xs sm:text-sm uppercase tracking-wider text-gray-400 mt-1">Community Reach</div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ==================== ABOUT SECTION ==================== -->
-    <section id="about" class="py-20 sm:py-28">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center reveal">
-            <div class="flex justify-center">
+        <!-- ==================== ROSTER SECTION ==================== -->
+        <section id="roster" class="py-20 sm:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                    <span class="text-t8gold font-semibold uppercase tracking-widest text-sm">The Pride</span>
+                    <h2 class="font-gaming text-4xl sm:text-5xl font-bold uppercase mt-2">Active Roster</h2>
+                    <p class="text-gray-400 mt-3 text-sm sm:text-base">Six fearless competitors united under the Team T8Lx banner.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                    <!-- Player 1: T8LxDEVIL -->
+                    <div class="liquid-glass rounded-3xl p-6 hover:border-t8gold/60 card-glow group">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-t8gold/15 text-t8gold text-xs font-bold uppercase tracking-wider">IGL / Captain</span>
+                            <span class="text-xs text-gray-500 font-mono">#01</span>
+                        </div>
+                        <h3 class="font-gaming text-3xl font-bold text-white group-hover:text-t8gold transition-colors">T8LxDEVIL</h3>
+                        <p class="text-gray-400 text-sm mt-2">Mastermind shot-caller known for clutch rotations and fearless leadership under pressure.</p>
+                        <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
+                            <span>Role: <strong class="text-white">Entry / IGL</strong></span>
+                        </div>
+                        <div class="mt-4 flex items-center gap-2.5">
+                            <button type="button" class="device-toggle-btn flex-1 px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 hover:border-t8gold/50 text-xs font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold flex items-center justify-center gap-2 transition-colors bouncy-btn"
+                                data-player="T8LxDEVIL"
+                                data-role="IGL / Captain"
+                                data-device="PC"
+                                data-processor="RTX 4060 (GPU)"
+                                data-fps="120 FPS">
+                                <svg class="w-4 h-4 text-t8gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                Device Info
+                            </button>
+                            <a href="https://www.instagram.com/kattar_hindu_deeep?cnvx=cjFoYXZxZjFwbG12" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                               class="inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Player 2: T8LxWHITE -->
+                    <div class="liquid-glass rounded-3xl p-6 hover:border-t8gold/60 card-glow group">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-white/10 text-gray-200 text-xs font-bold uppercase tracking-wider">Fragger</span>
+                            <span class="text-xs text-gray-500 font-mono">#02</span>
+                        </div>
+                        <h3 class="font-gaming text-3xl font-bold text-white group-hover:text-t8gold transition-colors">T8LxWHITE</h3>
+                        <p class="text-gray-400 text-sm mt-2">Laser-focused fragger who secures decisive eliminations and dominates high-pressure gunfights.</p>
+                        <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
+                            <span>Role: <strong class="text-white">Fragger</strong></span>
+                        </div>
+                        <div class="mt-4 flex items-center gap-2.5">
+                            <button type="button" class="device-toggle-btn flex-1 px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 hover:border-t8gold/50 text-xs font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold flex items-center justify-center gap-2 transition-colors bouncy-btn"
+                                data-player="T8LxWHITE"
+                                data-role="Fragger"
+                                data-device="Motorola Edge 60 Fusion"
+                                data-processor="Dimensity 7400"
+                                data-fps="90 FPS">
+                                <svg class="w-4 h-4 text-t8gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                                Device Info
+                            </button>
+                            <a href="https://www.instagram.com/darkofficer2022?jplx=cmRmYjRjcHFmb293" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                               class="inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Player 3: T8LxBLASTER -->
+                    <div class="liquid-glass rounded-3xl p-6 hover:border-t8gold/60 card-glow group">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-t8gold/15 text-t8gold text-xs font-bold uppercase tracking-wider">Support</span>
+                            <span class="text-xs text-gray-500 font-mono">#03</span>
+                        </div>
+                        <h3 class="font-gaming text-3xl font-bold text-white group-hover:text-t8gold transition-colors">T8LxBLASTER</h3>
+                        <p class="text-gray-400 text-sm mt-2">Reliable support player who anchors the squad with smart utility, cover fire, and clutch revives.</p>
+                        <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
+                            <span>Role: <strong class="text-white">Support</strong></span>
+                        </div>
+                        <div class="mt-4 flex items-center gap-2.5">
+                            <button type="button" class="device-toggle-btn flex-1 px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 hover:border-t8gold/50 text-xs font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold flex items-center justify-center gap-2 transition-colors bouncy-btn"
+                                data-player="T8LxBLASTER"
+                                data-role="Support"
+                                data-device="Poco X7 Pro"
+                                data-processor="Dimensity 8400 Ultra"
+                                data-fps="120 FPS">
+                                <svg class="w-4 h-4 text-t8gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                                Device Info
+                            </button>
+                            <a href="https://www.instagram.com/domain_blaster?knvt=NDZ5YWRsZ29ib3gz" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                               class="inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Player 4: T8LxSOUL -->
+                    <div class="liquid-glass rounded-3xl p-6 hover:border-t8gold/60 card-glow group">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-white/10 text-gray-200 text-xs font-bold uppercase tracking-wider">Assaulter</span>
+                            <span class="text-xs text-gray-500 font-mono">#04</span>
+                        </div>
+                        <h3 class="font-gaming text-3xl font-bold text-white group-hover:text-t8gold transition-colors">T8LxSOUL</h3>
+                        <p class="text-gray-400 text-sm mt-2">Relentless assaulter who breaks through enemy lines and dominates close-quarters engagements.</p>
+                        <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
+                            <span>Role: <strong class="text-white">Assaulter</strong></span>
+                        </div>
+                        <div class="mt-4 flex items-center gap-2.5">
+                            <button type="button" class="device-toggle-btn flex-1 px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 hover:border-t8gold/50 text-xs font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold flex items-center justify-center gap-2 transition-colors bouncy-btn"
+                                data-player="T8LxSOUL"
+                                data-role="Assaulter"
+                                data-device="Realme Narzo 80 Pro"
+                                data-processor="Dimensity 7400 Turbo"
+                                data-fps="90 FPS">
+                                <svg class="w-4 h-4 text-t8gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                                Device Info
+                            </button>
+                            <a href="https://www.instagram.com/otaku_souln?fqnt=MWRvZGFjOG56bjNkdA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                               class="inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Player 5: T8LxGOD -->
+                    <div class="liquid-glass rounded-3xl p-6 hover:border-t8gold/60 card-glow group">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-t8gold/15 text-t8gold text-xs font-bold uppercase tracking-wider">Sniper</span>
+                            <span class="text-xs text-gray-500 font-mono">#05</span>
+                        </div>
+                        <h3 class="font-gaming text-3xl font-bold text-white group-hover:text-t8gold transition-colors">T8LxGOD</h3>
+                        <p class="text-gray-400 text-sm mt-2">Precision marksman delivering pinpoint picks and locking down long-range sightlines.</p>
+                        <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
+                            <span>Role: <strong class="text-white">Sniper</strong></span>
+                        </div>
+                        <div class="mt-4 flex items-center gap-2.5">
+                            <button type="button" class="device-toggle-btn flex-1 px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 hover:border-t8gold/50 text-xs font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold flex items-center justify-center gap-2 transition-colors bouncy-btn"
+                                data-player="T8LxGOD"
+                                data-role="Sniper"
+                                data-device="Vivo Y33T"
+                                data-processor="Snapdragon 680"
+                                data-fps="60 FPS">
+                                <svg class="w-4 h-4 text-t8gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                                Device Info
+                            </button>
+                            <a href="https://www.instagram.com/pritidhar_official?bqrl=cTZyeDQxNmFscWpp" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                               class="inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Player 6: T8LxGAMER -->
+                    <div class="liquid-glass rounded-3xl p-6 hover:border-t8gold/60 card-glow group">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-white/10 text-gray-200 text-xs font-bold uppercase tracking-wider">All-Rounder</span>
+                            <span class="text-xs text-gray-500 font-mono">#06</span>
+                        </div>
+                        <h3 class="font-gaming text-3xl font-bold text-white group-hover:text-t8gold transition-colors">T8LxGAMER</h3>
+                        <p class="text-gray-400 text-sm mt-2">Versatile competitor ready to adapt to any role and turn the tide in critical moments.</p>
+                        <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
+                            <span>Role: <strong class="text-white">All-Rounder</strong></span>
+                        </div>
+                        <div class="mt-4 flex items-center gap-2.5">
+                            <button type="button" class="device-toggle-btn flex-1 px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 hover:border-t8gold/50 text-xs font-semibold uppercase tracking-wider text-gray-200 hover:text-t8gold flex items-center justify-center gap-2 transition-colors bouncy-btn"
+                                data-player="T8LxGAMER"
+                                data-role="All-Rounder"
+                                data-device="iQOO 15R"
+                                data-processor="Snapdragon 8 Gen 5"
+                                data-fps="120 FPS (144 FPS w/ Q2 chip)">
+                                <svg class="w-4 h-4 text-t8gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                                Device Info
+                            </button>
+                            <a href="https://www.instagram.com/t8lxking?bqrl=dmRteDFnN2hzNGJ3" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                               class="inline-flex items-center justify-center p-2.5 rounded-full bg-t8gold/10 text-t8gold hover:bg-t8gold hover:text-black bouncy-btn">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ABOUT SECTION ==================== -->
+        <section id="about" class="py-20 sm:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center reveal">
+                <div class="flex justify-center">
                 <div class="relative p-10 rounded-3xl liquid-glass card-glow">
-                    <svg viewBox="0 0 220 220" class="w-48 h-48 sm:w-56 sm:h-56 mx-auto drop-shadow-[0_12px_28px_rgba(245,184,0,0.3)]" xmlns="http://www.w3.org/2000/svg" aria-label="Team T8Lx Lion Emblem">
+                    <svg viewBox="0 0 220 220" class="w-48 h-48 sm:w-56 sm:h-56 mx-auto thunder-logo" xmlns="http://www.w3.org/2000/svg" aria-label="Team T8Lx Thunder Emblem">
                         <defs>
                             <linearGradient id="t8AboutGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#FFF9C4"/>
+                                <stop offset="0%" stop-color="#FFFDE7"/>
                                 <stop offset="45%" stop-color="#F5B800"/>
-                                <stop offset="100%" stop-color="#B45309"/>
+                                <stop offset="100%" stop-color="#FF6D00"/>
                             </linearGradient>
                         </defs>
-                        <circle cx="110" cy="110" r="98" fill="#0B0B0F" stroke="url(#t8AboutGold)" stroke-width="3.5"/>
-                        <g transform="translate(24, 18) scale(1.72)">
-                            <path fill="url(#t8AboutGold)" d="M20 68 L14 48 L28 52 L22 30 L38 38 L42 18 L54 32 L68 20 L66 36 L82 32 L78 46 L88 54 L76 62 L64 60 L58 72 L46 66 L36 78 L28 66 Z"/>
-                            <path fill="#0B0B0F" d="M58 44 L69 42 L65 49 Z"/>
-                            <path fill="#0B0B0F" d="M68 54 L82 54 L74 59 Z"/>
+                        <polygon points="110,10 206,102 110,194 14,102" fill="#0B0B0F" stroke="url(#t8AboutGold)" stroke-width="3.5" stroke-linejoin="round"/>
+                        <g class="thunder-ring" style="transform-origin: 110px 102px;">
+                            <circle cx="110" cy="102" r="88" fill="none" stroke="#FFF9C4" stroke-width="1.5" stroke-dasharray="14 12" opacity="0.45"/>
                         </g>
-                        <text x="110" y="182" text-anchor="middle" font-family="'Rajdhani', sans-serif" font-weight="700" font-size="26" fill="url(#t8AboutGold)" letter-spacing="4">T8Lx</text>
+                        <polyline class="thunder-spark-a" points="48,80 68,88 58,104" fill="none" stroke="#FFFDE7" stroke-width="2.4" stroke-linecap="round"/>
+                        <polyline class="thunder-spark-b" points="172,124 152,116 162,100" fill="none" stroke="#FFFDE7" stroke-width="2.4" stroke-linecap="round"/>
+                        <polygon fill="url(#t8AboutGold)" points="122,30 68,108 106,105 92,164 152,86 113,89"/>
+                        <line x1="98" y1="88" x2="122" y2="112" stroke="#0B0B0F" stroke-width="3" stroke-linecap="round"/>
+                        <text x="110" y="214" text-anchor="middle" font-family="'Rajdhani', sans-serif" font-weight="700" font-size="24" fill="url(#t8AboutGold)" letter-spacing="4">T8Lx</text>
                     </svg>
                 </div>
             </div>
@@ -864,7 +907,7 @@
                 <span class="text-t8gold font-semibold uppercase tracking-widest text-sm">Our Legacy</span>
                 <h2 class="font-gaming text-4xl sm:text-5xl font-bold uppercase mt-2 mb-6">About Team T8Lx</h2>
                 <p class="text-gray-300 leading-relaxed mb-4">
-                    <strong class="text-white">Team T8Lx</strong> was forged by passionate gamers with one goal: dominate every lobby with strategy, respect, and unmatched synergy. Our lion emblem stands for courage in the face of the toughest opponents.
+                    <strong class="text-white">Team T8Lx</strong> was forged by passionate gamers with one goal: dominate every lobby with strategy, respect, and unmatched synergy. Our thunder emblem stands for speed, precision, and relentless energy in the face of the toughest opponents.
                 </p>
                 <p class="text-gray-400 leading-relaxed">
                     Whether it's high-stakes tournaments, daily scrims, or community events, our squad plays with heart and hunts for victory.
@@ -918,36 +961,6 @@
     </section>
     </div>
 
-    <!-- ==================== COMMUNITY PAGE (COMING SOON) ==================== -->
-    <section id="community" class="hidden pt-28 pb-20 sm:pt-36 sm:pb-28 min-h-[75vh]">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <button id="back-to-home-btn" type="button" class="mb-8 inline-flex items-center gap-2 px-5 py-2 rounded-full liquid-glass text-sm font-semibold text-gray-200 hover:text-t8gold bouncy-btn">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                </svg>
-                Back to Home
-            </button>
-
-            <div class="community-card liquid-glass rounded-3xl p-10 sm:p-16 text-center max-w-2xl mx-auto">
-                <div class="w-16 h-16 mx-auto mb-6 rounded-full bg-t8gold/15 border border-t8gold/30 flex items-center justify-center text-t8gold">
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
-                </div>
-                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-t8gold/30 text-t8gold text-xs font-semibold uppercase tracking-widest mb-4">
-                    <span class="w-2 h-2 rounded-full bg-t8gold animate-pulse"></span>
-                    Under Construction
-                </span>
-                <h2 class="font-gaming text-4xl sm:text-5xl font-bold uppercase text-white mt-2">
-                    Community <span class="text-t8gold">Coming Soon</span>
-                </h2>
-                <p class="text-gray-400 mt-4 text-sm sm:text-base max-w-md mx-auto">
-                    Our Fan Zone is currently disabled while we get it ready. Check back soon to connect with the Team T8Lx Pride!
-                </p>
-            </div>
-        </div>
-    </section>
-
     <!-- ==================== AI IMAGE STUDIO PAGE ==================== -->
     <section id="ai-studio" class="hidden pt-28 pb-20 sm:pt-36 sm:pb-28 min-h-[75vh]">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -965,9 +978,12 @@
                         <span class="w-2 h-2 rounded-full bg-t8gold animate-pulse"></span>
                         Powered by BLASTER AI
                     </span>
-                    <h2 class="font-gaming text-4xl sm:text-5xl font-bold uppercase text-white">
-                        T8Lx <span class="text-transparent bg-clip-text bg-gradient-to-r from-t8gold to-t8amber">AI Studio</span>
-                    </h2>
+                    <div class="flex items-center justify-center gap-3 flex-wrap">
+                        <h2 class="font-gaming text-4xl sm:text-5xl font-bold uppercase text-white">
+                            T8Lx <span class="text-transparent bg-clip-text bg-gradient-to-r from-t8gold to-t8amber">AI Studio</span>
+                        </h2>
+                        <span class="px-2.5 py-1 rounded-full bg-t8gold/20 border border-t8gold/45 text-t8gold text-xs font-bold uppercase tracking-widest">BETA</span>
+                    </div>
                     <p class="text-gray-400 mt-3 text-sm sm:text-base">
                         Generate custom esports avatars, wallpapers, or <strong class="text-white">upload an image</strong> to edit and restyle it with AI.
                     </p>
@@ -977,7 +993,7 @@
                 <form id="ai-generate-form" class="space-y-4">
                     <input id="ai-image-upload" type="file" accept="image/*" class="hidden">
 
-                    <!-- Uploaded Image Preview (shows cleanly when an image is selected) -->
+                    <!-- Uploaded Image Preview -->
                     <div id="ai-upload-preview-wrap" class="hidden items-center gap-4 p-3 rounded-2xl liquid-input">
                         <img id="ai-upload-preview" src="" alt="Uploaded preview" class="w-16 h-16 rounded-xl object-cover border border-white/15 shrink-0">
                         <div class="min-w-0 flex-1">
@@ -1036,15 +1052,10 @@
                     <!-- Animated AI Generation Canvas -->
                     <div id="ai-loading" class="hidden py-6 flex flex-col items-center justify-center">
                         <div class="relative w-full max-w-sm aspect-[3/4] sm:aspect-square rounded-3xl overflow-hidden border border-t8gold/30 ai-gen-canvas shadow-[0_0_50px_rgba(245,184,0,0.12)] flex flex-col items-center justify-center gap-5 p-6">
-                            <!-- Sweeping Light Scan Beam -->
                             <div class="ai-scan-beam pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent via-t8gold/25 to-transparent"></div>
-
-                            <!-- Floating Gold Sparkles -->
                             <svg class="ai-sparkle-1 absolute top-8 left-8 w-5 h-5 text-t8gold/80" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
                             <svg class="ai-sparkle-2 absolute top-14 right-10 w-3.5 h-3.5 text-amber-300/80" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
                             <svg class="ai-sparkle-3 absolute bottom-12 left-12 w-4 h-4 text-t8amber/80" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
-
-                            <!-- Pulsing Core Icon -->
                             <div class="relative flex items-center justify-center">
                                 <span class="absolute w-20 h-20 rounded-full bg-t8gold/20 animate-ping"></span>
                                 <div class="relative w-16 h-16 rounded-2xl liquid-glass border border-t8gold/40 flex items-center justify-center text-t8gold shadow-lg shadow-t8gold/20">
@@ -1053,8 +1064,6 @@
                                     </svg>
                                 </div>
                             </div>
-
-                            <!-- Animated Dots & Subtle Label -->
                             <div class="relative text-center space-y-2">
                                 <p class="font-gaming text-xl font-bold uppercase tracking-widest text-white">BLASTER AI</p>
                                 <div class="flex items-center justify-center gap-1.5">
@@ -1084,16 +1093,12 @@
         </div>
     </section>
 
-    <!-- BLASTER AI Entrance Animation Overlay (outside transformed section so fixed inset-0 covers full viewport) -->
+    <!-- BLASTER AI Entrance Animation Overlay -->
     <div id="ai-intro-overlay" class="fixed inset-0 z-[70] flex items-center justify-center bg-t8dark/92 backdrop-blur-xl p-6" aria-hidden="true">
         <div class="blaster-intro-core relative flex flex-col items-center justify-center gap-5 px-10 py-12 rounded-3xl liquid-glass border border-t8gold/35 ai-gen-canvas shadow-[0_0_60px_rgba(245,184,0,0.2)] overflow-hidden">
-            <!-- Sweeping Scan Beam -->
             <div class="ai-scan-beam pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-transparent via-t8gold/30 to-transparent"></div>
-            <!-- Floating Sparkles -->
             <svg class="ai-sparkle-1 absolute top-5 left-6 w-4 h-4 text-t8gold/90" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
             <svg class="ai-sparkle-2 absolute bottom-6 right-6 w-4 h-4 text-amber-300/90" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
-
-            <!-- Glowing Core Emblem -->
             <div class="relative flex items-center justify-center">
                 <span class="absolute w-24 h-24 rounded-full bg-t8gold/25 animate-ping"></span>
                 <div class="relative w-20 h-20 rounded-2xl liquid-glass border border-t8gold/50 flex items-center justify-center text-t8gold shadow-xl shadow-t8gold/25">
@@ -1102,13 +1107,10 @@
                     </svg>
                 </div>
             </div>
-
-            <!-- Title & Loading Bar -->
             <div class="relative text-center space-y-3">
                 <h2 class="font-gaming text-4xl sm:text-5xl font-bold uppercase tracking-widest text-white">
                     BLASTER <span class="text-transparent bg-clip-text bg-gradient-to-r from-t8gold to-t8amber">AI</span>
                 </h2>
-                <!-- Unique Segmented Energy Loader -->
                 <div class="relative w-52 mx-auto px-2 py-1.5 rounded-full bg-black/45 border border-t8gold/30 shadow-[inset_0_1px_4px_rgba(0,0,0,0.6),0_0_18px_rgba(245,184,0,0.16)] overflow-hidden">
                     <div class="relative z-10 flex items-center justify-between gap-1.5">
                         <span class="blaster-seg flex-1 h-2 -skew-x-[24deg] rounded-[2px] bg-gradient-to-t from-t8amber via-t8gold to-yellow-200 opacity-20"></span>
@@ -1122,7 +1124,6 @@
                         <span class="blaster-seg flex-1 h-2 -skew-x-[24deg] rounded-[2px] bg-gradient-to-t from-t8amber via-t8gold to-yellow-200 opacity-20"></span>
                         <span class="blaster-seg flex-1 h-2 -skew-x-[24deg] rounded-[2px] bg-gradient-to-t from-t8amber via-t8gold to-yellow-200 opacity-20"></span>
                     </div>
-                    <!-- Sweeping Light Sheen -->
                     <div class="blaster-intro-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/45 to-transparent"></div>
                 </div>
                 <p class="text-[11px] font-mono uppercase tracking-[0.26em] text-t8gold/85 flex items-center justify-center gap-2">
@@ -1137,23 +1138,23 @@
     <footer class="liquid-glass border-x-0 border-b-0 py-10 mt-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-3">
-                <svg viewBox="0 0 100 100" class="h-9 w-9" xmlns="http://www.w3.org/2000/svg" aria-label="Team T8Lx Lion Logo">
+                <svg viewBox="0 0 100 100" class="h-9 w-9 thunder-logo" xmlns="http://www.w3.org/2000/svg" aria-label="Team T8Lx Thunder Logo">
                     <defs>
                         <linearGradient id="t8GoldFoot" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#FFF7B2"/>
+                            <stop offset="0%" stop-color="#FFFDE7"/>
                             <stop offset="45%" stop-color="#F5B800"/>
-                            <stop offset="100%" stop-color="#B85D00"/>
+                            <stop offset="100%" stop-color="#FF6D00"/>
                         </linearGradient>
                     </defs>
-                    <path fill="url(#t8GoldFoot)" d="M20 68 L14 48 L28 52 L22 30 L38 38 L42 18 L54 32 L68 20 L66 36 L82 32 L78 46 L88 54 L76 62 L64 60 L58 72 L46 66 L36 78 L28 66 Z"/>
-                    <path fill="#08080A" d="M58 44 L69 42 L65 49 Z"/>
-                    <path fill="#08080A" d="M68 54 L82 54 L74 59 Z"/>
+                    <polygon points="50,4 94,50 50,96 6,50" fill="#0B0B0F" stroke="url(#t8GoldFoot)" stroke-width="3.5" stroke-linejoin="round"/>
+                    <polygon fill="url(#t8GoldFoot)" points="58,12 28,54 49,52 40,88 72,42 51,44"/>
+                    <line x1="43" y1="44" x2="57" y2="57" stroke="#0B0B0F" stroke-width="2.5" stroke-linecap="round"/>
                 </svg>
                 <span class="font-gaming text-xl font-bold tracking-wider text-white">
                     TEAM <span class="text-t8gold">T8Lx</span>
                 </span>
             </div>
-            <p class="text-xs text-gray-500">&copy; 2026 Team T8Lx Esports. All rights reserved.</p>
+            <p class="text-xs text-gray-500">&copy; 2027 Team T8Lx Esports. All rights reserved.</p>
         </div>
     </footer>
 
@@ -1221,6 +1222,7 @@
         const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
 
         function setMobileMenu(open) {
+            if (!navbar || !mobileMenuBackdrop || !mobileMenuBtn) return;
             navbar.classList.toggle('menu-expanded', open);
             mobileMenuBackdrop.classList.toggle('is-open', open);
             mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -1249,23 +1251,25 @@
         const deviceModalFps = document.getElementById('device-modal-fps');
 
         function openDeviceModal(btn) {
+            if (!deviceModal || !deviceModalBackdrop) return;
             const rect = btn.getBoundingClientRect();
             const originX = rect.left + rect.width / 2;
             const originY = rect.top + rect.height / 2;
             deviceModal.style.setProperty('--device-origin-dx', `${originX - window.innerWidth / 2}px`);
             deviceModal.style.setProperty('--device-origin-dy', `${originY - window.innerHeight / 2}px`);
 
-            deviceModalPlayer.textContent = btn.dataset.player || '';
-            deviceModalRole.textContent = btn.dataset.role || '';
-            deviceModalDevice.textContent = btn.dataset.device || '';
-            deviceModalProcessor.textContent = btn.dataset.processor || '';
-            deviceModalFps.textContent = btn.dataset.fps || '';
+            if (deviceModalPlayer) deviceModalPlayer.textContent = btn.dataset.player || '';
+            if (deviceModalRole) deviceModalRole.textContent = btn.dataset.role || '';
+            if (deviceModalDevice) deviceModalDevice.textContent = btn.dataset.device || '';
+            if (deviceModalProcessor) deviceModalProcessor.textContent = btn.dataset.processor || '';
+            if (deviceModalFps) deviceModalFps.textContent = btn.dataset.fps || '';
 
             deviceModalBackdrop.classList.add('is-open');
             deviceModal.classList.add('is-open');
         }
 
         function closeDeviceModal() {
+            if (!deviceModal || !deviceModalBackdrop) return;
             deviceModal.classList.remove('is-open');
             deviceModalBackdrop.classList.remove('is-open');
         }
@@ -1282,27 +1286,25 @@
         const modalText = document.getElementById('modal-text');
         const closeModalBtn = document.getElementById('close-modal');
 
-        if (tryoutForm) {
+        if (tryoutForm && confirmModal && modalText) {
             tryoutForm.addEventListener('submit', () => {
-                const ign = document.getElementById('ign').value.trim();
+                const ign = (document.getElementById('ign')?.value || '').trim();
                 modalText.textContent = `Thanks, ${ign || 'player'}! Your tryout application has been sent to Team T8Lx (bp202763@gmail.com).`;
                 confirmModal.classList.remove('hidden');
                 confirmModal.classList.add('flex');
                 setTimeout(() => tryoutForm.reset(), 300);
             });
         }
-        if (closeModalBtn) {
+        if (closeModalBtn && confirmModal) {
             closeModalBtn.addEventListener('click', () => {
                 confirmModal.classList.add('hidden');
                 confirmModal.classList.remove('flex');
             });
         }
 
-        // Navigation between Home, Community & AI Studio Pages
+        // ==================== HOME <-> AI STUDIO NAVIGATION ====================
         const homeView = document.getElementById('home-view');
-        const communityView = document.getElementById('community');
         const aiStudioView = document.getElementById('ai-studio');
-        const backToHomeBtn = document.getElementById('back-to-home-btn');
         const aiBackToHomeBtn = document.getElementById('ai-back-to-home-btn');
         const aiIntroOverlay = document.getElementById('ai-intro-overlay');
         let viewTransitionTimer = null;
@@ -1312,83 +1314,69 @@
             if (!aiIntroOverlay) return;
             clearTimeout(aiIntroTimer);
             aiIntroOverlay.classList.remove('is-active');
-            void aiIntroOverlay.offsetWidth; // restart animation cleanly
+            void aiIntroOverlay.offsetWidth;
             aiIntroOverlay.classList.add('is-active');
             aiIntroTimer = setTimeout(() => {
                 aiIntroOverlay.classList.remove('is-active');
             }, 1350);
         }
 
-        function openSubPage(targetView) {
+        function showAiStudioPage(e) {
+            if (e) e.preventDefault();
+            if (!homeView || !aiStudioView) return;
             clearTimeout(viewTransitionTimer);
             homeView.classList.add('hidden');
-            [communityView, aiStudioView].forEach(view => {
-                if (view && view !== targetView) {
-                    view.classList.remove('is-open');
-                    view.classList.add('hidden');
-                }
-            });
-            targetView.classList.remove('hidden');
+            aiStudioView.classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
             requestAnimationFrame(() => {
                 requestAnimationFrame(() => {
-                    targetView.classList.add('is-open');
+                    aiStudioView.classList.add('is-open');
                 });
             });
-        }
-
-        function showCommunityPage(e) {
-            if (e) e.preventDefault();
-            openSubPage(communityView);
-        }
-
-        function showAiStudioPage(e) {
-            if (e) e.preventDefault();
-            openSubPage(aiStudioView);
             playBlasterAiIntro();
         }
 
         function showHomePage(targetHash) {
-            const activeSubView = !communityView.classList.contains('hidden')
-                ? communityView
-                : (!aiStudioView.classList.contains('hidden') ? aiStudioView : null);
-            if (!activeSubView) return;
-
+            if (!homeView || !aiStudioView || aiStudioView.classList.contains('hidden')) return;
             clearTimeout(viewTransitionTimer);
-            activeSubView.classList.remove('is-open');
+            aiStudioView.classList.remove('is-open');
 
             viewTransitionTimer = setTimeout(() => {
-                activeSubView.classList.add('hidden');
+                aiStudioView.classList.add('hidden');
+                homeView.classList.add('is-entering');
                 homeView.classList.remove('hidden');
+
                 if (targetHash && targetHash !== '#home') {
                     const targetEl = document.querySelector(targetHash);
-                    if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+                    if (targetEl) targetEl.scrollIntoView({ behavior: 'auto' });
                 } else {
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    window.scrollTo({ top: 0, behavior: 'auto' });
                 }
-            }, 420);
+
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        homeView.classList.remove('is-entering');
+                    });
+                });
+            }, 400);
         }
 
-        document.querySelectorAll('a[href="#community"]').forEach(link => {
-            link.addEventListener('click', showCommunityPage);
-        });
         document.querySelectorAll('a[href="#ai-studio"]').forEach(link => {
             link.addEventListener('click', showAiStudioPage);
         });
         document.querySelectorAll('a[href="#home"], a[href="#roster"], a[href="#about"], a[href="#tryouts"]').forEach(link => {
             link.addEventListener('click', (e) => {
-                if (!communityView.classList.contains('hidden') || !aiStudioView.classList.contains('hidden')) {
+                if (aiStudioView && !aiStudioView.classList.contains('hidden')) {
                     e.preventDefault();
                     showHomePage(link.getAttribute('href'));
                 }
             });
         });
-        backToHomeBtn.addEventListener('click', () => showHomePage('#home'));
         if (aiBackToHomeBtn) {
             aiBackToHomeBtn.addEventListener('click', () => showHomePage('#home'));
         }
 
-        // ==================== AI IMAGE GENERATOR (GEMINI 3.1 FLASH IMAGE) ====================
+        // ==================== AI IMAGE GENERATOR (GEMINI 3.1 FLASH + AI HORDE FALLBACK) ====================
         const aiForm = document.getElementById('ai-generate-form');
         const aiPromptInput = document.getElementById('ai-prompt');
         const aiAspectSelect = document.getElementById('ai-aspect');
@@ -1401,7 +1389,6 @@
         const aiOutputCaption = document.getElementById('ai-output-caption');
         const aiDownloadBtn = document.getElementById('ai-download-btn');
 
-        // Upload & Edit Mode Elements
         const aiImageUpload = document.getElementById('ai-image-upload');
         const aiUploadDropzone = document.getElementById('ai-upload-dropzone');
         const aiUploadPreviewWrap = document.getElementById('ai-upload-preview-wrap');
@@ -1423,9 +1410,7 @@
             }
             if (aiClearUploadBtn) aiClearUploadBtn.classList.add('hidden');
             if (aiUploadDropzone) aiUploadDropzone.classList.remove('hidden');
-            if (aiPromptInput) {
-                aiPromptInput.placeholder = 'write a prompt';
-            }
+            if (aiPromptInput) aiPromptInput.placeholder = 'write a prompt';
             if (aiGenerateBtn) {
                 aiGenerateBtn.innerHTML = `
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1441,30 +1426,35 @@
                 const file = e.target.files?.[0];
                 if (!file) return;
                 if (!file.type.startsWith('image/')) {
-                    aiError.textContent = 'Please upload a valid image file (PNG, JPG, or WEBP).';
-                    aiError.classList.remove('hidden');
+                    if (aiError) {
+                        aiError.textContent = 'Please upload a valid image file (PNG, JPG, or WEBP).';
+                        aiError.classList.remove('hidden');
+                    }
                     return;
                 }
-                aiError.classList.add('hidden');
+                if (aiError) aiError.classList.add('hidden');
                 const reader = new FileReader();
                 reader.onload = () => {
                     const dataUrl = reader.result;
                     if (typeof dataUrl === 'string') {
                         uploadedMimeType = file.type || 'image/png';
                         uploadedBase64Data = dataUrl.split(',')[1] || null;
-                        aiUploadPreview.src = dataUrl;
-                        aiUploadFilename.textContent = file.name;
-                        aiUploadPreviewWrap.classList.remove('hidden');
-                        aiUploadPreviewWrap.classList.add('flex');
-                        aiClearUploadBtn.classList.remove('hidden');
-                        aiUploadDropzone.classList.add('hidden');
-                        aiPromptInput.placeholder = 'write a prompt';
-                        aiGenerateBtn.innerHTML = `
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
-                            </svg>
-                            Apply AI Edits
-                        `;
+                        if (aiUploadPreview) aiUploadPreview.src = dataUrl;
+                        if (aiUploadFilename) aiUploadFilename.textContent = file.name;
+                        if (aiUploadPreviewWrap) {
+                            aiUploadPreviewWrap.classList.remove('hidden');
+                            aiUploadPreviewWrap.classList.add('flex');
+                        }
+                        if (aiClearUploadBtn) aiClearUploadBtn.classList.remove('hidden');
+                        if (aiUploadDropzone) aiUploadDropzone.classList.add('hidden');
+                        if (aiGenerateBtn) {
+                            aiGenerateBtn.innerHTML = `
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                                </svg>
+                                Apply AI Edits
+                            `;
+                        }
                     }
                 };
                 reader.readAsDataURL(file);
@@ -1474,7 +1464,7 @@
             aiClearUploadBtn.addEventListener('click', resetUploadedImage);
         }
 
-        async function fetchImageWithBackoff(url, payload, maxRetries = 3) {
+        async function fetchImageWithBackoff(url, payload, maxRetries = 2) {
             let delay = 1000;
             for (let attempt = 0; attempt <= maxRetries; attempt++) {
                 const response = await fetch(url, {
@@ -1496,26 +1486,82 @@
             }
         }
 
+        async function generateWithAiHorde(prompt, aspectRatio, sourceBase64) {
+            const sizeMap = {
+                '1:1': { w: 512, h: 512 },
+                '3:4': { w: 512, h: 640 },
+                '4:3': { w: 640, h: 512 },
+                '16:9': { w: 640, h: 384 },
+                '9:16': { w: 384, h: 640 }
+            };
+            const { w, h } = sizeMap[aspectRatio] || sizeMap['3:4'];
+
+            const hordeBody = {
+                prompt,
+                params: {
+                    width: w,
+                    height: h,
+                    steps: 20,
+                    n: 1
+                },
+                nsfw: false
+            };
+
+            if (sourceBase64) {
+                hordeBody.source_image = sourceBase64;
+                hordeBody.source_processing = 'img2img';
+                hordeBody.params.denoising_strength = 0.65;
+            }
+
+            const submitRes = await fetch('https://aihorde.net/api/v2/generate/async', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'apikey': '0000000000'
+                },
+                body: JSON.stringify(hordeBody)
+            });
+
+            if (!submitRes.ok) {
+                throw new Error('AI Horde could not accept the request. Please try again.');
+            }
+            const submitData = await submitRes.json();
+            const jobId = submitData?.id;
+            if (!jobId) throw new Error('No generation job ID received.');
+
+            for (let i = 0; i < 40; i++) {
+                await new Promise(r => setTimeout(r, 3000));
+                const checkRes = await fetch(`https://aihorde.net/api/v2/generate/status/${jobId}`);
+                if (!checkRes.ok) continue;
+                const statusData = await checkRes.json();
+                if (statusData?.done && statusData?.generations?.[0]?.img) {
+                    return statusData.generations[0].img;
+                }
+            }
+            throw new Error('AI Horde timed out. Please try again in a moment.');
+        }
+
         if (aiForm) {
             aiForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
-                const prompt = aiPromptInput.value.trim();
+                const prompt = (aiPromptInput?.value || '').trim();
                 if (!prompt) return;
 
-                const aspectRatio = aiAspectSelect.value || '3:4';
+                const aspectRatio = aiAspectSelect?.value || '3:4';
 
-                aiError.classList.add('hidden');
-                aiResultContainer.classList.remove('hidden');
-                aiLoading.classList.remove('hidden');
-                aiImageWrapper.classList.add('hidden');
-                aiGenerateBtn.disabled = true;
-                aiGenerateBtn.classList.add('opacity-70', 'cursor-not-allowed');
+                if (aiError) aiError.classList.add('hidden');
+                if (aiResultContainer) aiResultContainer.classList.remove('hidden');
+                if (aiLoading) aiLoading.classList.remove('hidden');
+                if (aiImageWrapper) aiImageWrapper.classList.add('hidden');
+                if (aiGenerateBtn) {
+                    aiGenerateBtn.disabled = true;
+                    aiGenerateBtn.classList.add('opacity-70', 'cursor-not-allowed');
+                }
 
                 try {
                     const apiKey = "";
                     const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
 
-                    // Build parts: place uploaded image inlineData before the text prompt for editing
                     const userParts = [];
                     if (uploadedBase64Data && uploadedMimeType) {
                         userParts.push({
@@ -1541,56 +1587,41 @@
                     try {
                         const result = await fetchImageWithBackoff(apiUrl, payload);
                         const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
-
                         if (!part || !part.inlineData?.data) {
-                            throw new Error('No image was returned. Try refining your prompt and generating again.');
+                            throw new Error('No image was returned.');
                         }
-
                         const mimeType = part.inlineData.mimeType || 'image/png';
                         imageUrl = `data:${mimeType};base64,${part.inlineData.data}`;
                     } catch (geminiErr) {
-                        // Outside the preview (no injected API key), fall back to free no-key Pollinations AI
-                        const sizeMap = {
-                            '1:1': { w: 1024, h: 1024 },
-                            '3:4': { w: 768, h: 1024 },
-                            '4:3': { w: 1024, h: 768 },
-                            '16:9': { w: 1280, h: 720 },
-                            '9:16': { w: 720, h: 1280 }
-                        };
-                        const { w, h } = sizeMap[aspectRatio] || sizeMap['3:4'];
-                        const seed = Math.floor(Math.random() * 1000000);
-                        const modelParam = uploadedBase64Data ? '&model=kontext' : '';
-                        const fallbackUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=${w}&height=${h}&seed=${seed}&nologo=true${modelParam}`;
-
-                        await new Promise((resolve, reject) => {
-                            const img = new Image();
-                            img.onload = () => resolve();
-                            img.onerror = () => reject(new Error('Could not generate image. Please try again in a moment.'));
-                            img.src = fallbackUrl;
-                        });
-                        imageUrl = fallbackUrl;
+                        imageUrl = await generateWithAiHorde(prompt, aspectRatio, uploadedBase64Data);
                     }
 
-                    aiOutputImage.src = imageUrl;
-                    aiOutputCaption.textContent = prompt;
-                    aiDownloadBtn.href = imageUrl;
-                    aiDownloadBtn.download = `team-t8lx-ai-${Date.now()}.png`;
+                    if (aiOutputImage) aiOutputImage.src = imageUrl;
+                    if (aiOutputCaption) aiOutputCaption.textContent = prompt;
+                    if (aiDownloadBtn) {
+                        aiDownloadBtn.href = imageUrl;
+                        aiDownloadBtn.download = `team-t8lx-ai-${Date.now()}.png`;
+                    }
 
-                    aiLoading.classList.add('hidden');
-                    aiImageWrapper.classList.remove('hidden');
+                    if (aiLoading) aiLoading.classList.add('hidden');
+                    if (aiImageWrapper) aiImageWrapper.classList.remove('hidden');
                 } catch (err) {
-                    aiLoading.classList.add('hidden');
-                    aiResultContainer.classList.add('hidden');
-                    aiError.textContent = err?.message || 'Something went wrong while generating the image.';
-                    aiError.classList.remove('hidden');
+                    if (aiLoading) aiLoading.classList.add('hidden');
+                    if (aiResultContainer) aiResultContainer.classList.add('hidden');
+                    if (aiError) {
+                        aiError.textContent = err?.message || 'Something went wrong while generating the image.';
+                        aiError.classList.remove('hidden');
+                    }
                 } finally {
-                    aiGenerateBtn.disabled = false;
-                    aiGenerateBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+                    if (aiGenerateBtn) {
+                        aiGenerateBtn.disabled = false;
+                        aiGenerateBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+                    }
                 }
             });
         }
 
-        // Smooth Scroll Reveal Animation
+        // ==================== SMOOTH SCROLL REVEAL ====================
         const revealElements = document.querySelectorAll('.reveal');
         const revealObserver = new IntersectionObserver((entries, observer) => {
             entries.forEach(entry => {
@@ -1600,8 +1631,142 @@
                 }
             });
         }, { threshold: 0.1 });
-
         revealElements.forEach(el => revealObserver.observe(el));
+
+        // ==================== SPRING OVERSCROLL BOUNCE ANIMATION ====================
+        (function initSpringOverscroll() {
+            const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReduced) return;
+
+            const targets = () => [
+                document.getElementById('home-view'),
+                document.getElementById('ai-studio'),
+                document.querySelector('footer')
+            ].filter(el => el && !el.classList.contains('hidden'));
+
+            let offset = 0;
+            let touchStartY = null;
+            let wheelResetTimer = null;
+            let bounceTimer = null;
+            let isBouncing = false;
+            let lastScrollY = window.scrollY;
+            let lastScrollTime = performance.now();
+            const MAX_PULL = 145;
+            const SPRING_TRANSITION = 'transform 0.72s cubic-bezier(0.2, 1.55, 0.32, 1)';
+            const IMPACT_IN = 'transform 0.16s cubic-bezier(0.16, 1, 0.3, 1)';
+
+            function applyOffset(value, transition) {
+                const clamped = Math.max(-MAX_PULL, Math.min(MAX_PULL, value));
+                targets().forEach(el => {
+                    el.style.willChange = 'transform';
+                    el.style.transition = transition || 'none';
+                    el.style.transform = clamped === 0 ? '' : `translate3d(0, ${clamped.toFixed(1)}px, 0)`;
+                });
+            }
+
+            function releaseSpring() {
+                if (offset === 0) return;
+                offset = 0;
+                applyOffset(0, SPRING_TRANSITION);
+                setTimeout(() => {
+                    if (offset === 0 && !isBouncing) {
+                        targets().forEach(el => {
+                            el.style.transition = '';
+                            el.style.willChange = '';
+                        });
+                    }
+                }, 760);
+            }
+
+            function triggerMomentumBounce(direction, speed) {
+                if (isBouncing || Math.abs(offset) > 2) return;
+                // Scale bounce distance smoothly from scroll velocity (px/ms)
+                const strength = Math.min(MAX_PULL * 0.9, Math.max(36, speed * 22));
+                isBouncing = true;
+                clearTimeout(bounceTimer);
+                applyOffset(direction * strength, IMPACT_IN);
+                bounceTimer = setTimeout(() => {
+                    applyOffset(0, SPRING_TRANSITION);
+                    setTimeout(() => {
+                        isBouncing = false;
+                        if (offset === 0) {
+                            targets().forEach(el => {
+                                el.style.transition = '';
+                                el.style.willChange = '';
+                            });
+                        }
+                    }, 740);
+                }, 150);
+            }
+
+            const atTop = () => window.scrollY <= 1;
+            const atBottom = () => (window.scrollY + window.innerHeight) >= (document.documentElement.scrollHeight - 2);
+
+            window.addEventListener('scroll', () => {
+                const now = performance.now();
+                const currentY = window.scrollY;
+                const dt = Math.max(1, now - lastScrollTime);
+                const dy = currentY - lastScrollY;
+                const speed = Math.abs(dy) / dt;
+
+                // Trigger momentum spring bounce when slamming into top or bottom edge at speed
+                if (speed > 0.28) {
+                    if (atTop() && dy < 0) {
+                        triggerMomentumBounce(1, speed);
+                    } else if (atBottom() && dy > 0) {
+                        triggerMomentumBounce(-1, speed);
+                    }
+                }
+
+                lastScrollY = currentY;
+                lastScrollTime = now;
+            }, { passive: true });
+
+            window.addEventListener('touchstart', (e) => {
+                if (e.touches.length !== 1) return;
+                touchStartY = e.touches[0].clientY;
+            }, { passive: true });
+
+            window.addEventListener('touchmove', (e) => {
+                if (touchStartY === null || e.touches.length !== 1) return;
+                const delta = e.touches[0].clientY - touchStartY;
+
+                if (atTop() && delta > 0) {
+                    offset = Math.min(MAX_PULL, Math.pow(delta, 0.84) * 1.45);
+                    applyOffset(offset, 'none');
+                } else if (atBottom() && delta < 0) {
+                    offset = -Math.min(MAX_PULL, Math.pow(-delta, 0.84) * 1.45);
+                    applyOffset(offset, 'none');
+                } else if (offset !== 0) {
+                    offset = 0;
+                    applyOffset(0, 'none');
+                }
+            }, { passive: true });
+
+            window.addEventListener('touchend', () => {
+                touchStartY = null;
+                releaseSpring();
+            }, { passive: true });
+
+            window.addEventListener('touchcancel', () => {
+                touchStartY = null;
+                releaseSpring();
+            }, { passive: true });
+
+            window.addEventListener('wheel', (e) => {
+                const pushingTop = atTop() && e.deltaY < 0;
+                const pushingBottom = atBottom() && e.deltaY > 0;
+
+                if (pushingTop || pushingBottom) {
+                    offset += -e.deltaY * 0.42;
+                    offset = Math.max(-MAX_PULL, Math.min(MAX_PULL, offset));
+                    applyOffset(offset, 'none');
+
+                    clearTimeout(wheelResetTimer);
+                    wheelResetTimer = setTimeout(releaseSpring, 120);
+                }
+            }, { passive: true });
+        })();
     </script>
 </body>
 </html>
