@@ -1449,15 +1449,41 @@
                             : { responseModalities: ['IMAGE'], imageConfig: { aspectRatio } }
                     };
 
-                    const result = await fetchImageWithBackoff(apiUrl, payload);
-                    const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+                    let imageUrl = '';
+                    try {
+                        const result = await fetchImageWithBackoff(apiUrl, payload);
+                        const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
 
-                    if (!part || !part.inlineData?.data) {
-                        throw new Error('No image was returned. Try refining your prompt and generating again.');
+                        if (!part || !part.inlineData?.data) {
+                            throw new Error('No image was returned. Try refining your prompt and generating again.');
+                        }
+
+                        const mimeType = part.inlineData.mimeType || 'image/png';
+                        imageUrl = `data:${mimeType};base64,${part.inlineData.data}`;
+                    } catch (geminiErr) {
+                        // Outside the preview (no injected API key), fall back to free no-key Pollinations AI for text-to-image
+                        if (uploadedBase64Data) {
+                            throw new Error('Image editing requires BLASTER AI inside the preview or a backend API proxy.');
+                        }
+                        const sizeMap = {
+                            '1:1': { w: 1024, h: 1024 },
+                            '3:4': { w: 768, h: 1024 },
+                            '4:3': { w: 1024, h: 768 },
+                            '16:9': { w: 1280, h: 720 },
+                            '9:16': { w: 720, h: 1280 }
+                        };
+                        const { w, h } = sizeMap[aspectRatio] || sizeMap['3:4'];
+                        const seed = Math.floor(Math.random() * 1000000);
+                        const fallbackUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=${w}&height=${h}&seed=${seed}&nologo=true`;
+
+                        await new Promise((resolve, reject) => {
+                            const img = new Image();
+                            img.onload = () => resolve();
+                            img.onerror = () => reject(new Error('Could not generate image. Please try again in a moment.'));
+                            img.src = fallbackUrl;
+                        });
+                        imageUrl = fallbackUrl;
                     }
-
-                    const mimeType = part.inlineData.mimeType || 'image/png';
-                    const imageUrl = `data:${mimeType};base64,${part.inlineData.data}`;
 
                     aiOutputImage.src = imageUrl;
                     aiOutputCaption.textContent = prompt;
